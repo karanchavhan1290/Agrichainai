@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
+import { SignInButton, useAuth as useClerkAuth, useUser as useClerkUser } from '@clerk/react';
 import { useAuth } from '../context/AuthContext.jsx';
 import {
   Sprout,
@@ -9,11 +10,141 @@ import {
   Mail,
   User,
   Loader2,
+  ShieldCheck,
 } from 'lucide-react';
+
+const HAS_CLERK = Boolean(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
+
+function ClerkAuthSection({
+  agrichainUser,
+  selectedRole,
+  onSelectRole,
+  isSubmitting,
+  loginWithClerk,
+  onAuthenticated,
+  onError,
+}) {
+  const { isLoaded, isSignedIn, getToken } = useClerkAuth();
+  const { user: clerkUser } = useClerkUser();
+  const [isSyncing, setIsSyncing] = useState(false);
+  const inFlightRef = useRef(false);
+  const lastAttemptIdRef = useRef(null);
+
+  useEffect(() => {
+    if (!isLoaded || !isSignedIn || !clerkUser || agrichainUser || inFlightRef.current) {
+      return;
+    }
+    if (lastAttemptIdRef.current === clerkUser.id) {
+      return;
+    }
+
+    let cancelled = false;
+    inFlightRef.current = true;
+    lastAttemptIdRef.current = clerkUser.id;
+    setIsSyncing(true);
+    onError(null);
+
+    (async () => {
+      try {
+        const clerkToken = await getToken();
+        if (!clerkToken) {
+          throw new Error('Could not retrieve Clerk session token.');
+        }
+        const loggedUser = await loginWithClerk({
+          token: clerkToken,
+          email: clerkUser.primaryEmailAddress?.emailAddress || null,
+          phone: clerkUser.primaryPhoneNumber?.phoneNumber || null,
+          name: clerkUser.fullName || clerkUser.firstName || null,
+          avatar: clerkUser.imageUrl || null,
+          role: selectedRole,
+        });
+        if (!cancelled) {
+          onAuthenticated(loggedUser);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          onError(err?.message || 'Unable to complete Clerk sign-in.');
+        }
+      } finally {
+        inFlightRef.current = false;
+        if (!cancelled) {
+          setIsSyncing(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    isLoaded,
+    isSignedIn,
+    clerkUser,
+    agrichainUser,
+    selectedRole,
+    getToken,
+    loginWithClerk,
+    onAuthenticated,
+    onError,
+  ]);
+
+  const busy = isSubmitting || isSyncing;
+
+  return (
+    <div className="mt-4 pt-4 border-t border-[#E5E7E7] space-y-2.5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-xs text-[#5A5E64]">Join as:</span>
+        <div className="inline-flex rounded-md border border-[#E5E7E7] bg-[#F7F8F5] p-0.5">
+          {[
+            { id: 'farmer', label: 'Farmer' },
+            { id: 'manager', label: 'Manager' },
+          ].map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              disabled={busy}
+              onClick={() => onSelectRole(opt.id)}
+              className={`px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer disabled:opacity-45 ${
+                selectedRole === opt.id
+                  ? 'bg-[#0B5D2A] text-white'
+                  : 'text-[#5A5E64] hover:text-[#11140F]'
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <SignInButton mode="modal">
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            lastAttemptIdRef.current = null;
+          }}
+          className="w-full h-10 rounded-lg border border-[#D5D9D6] bg-[#F7F8F5] hover:border-[#0B5D2A] hover:bg-white text-xs font-semibold text-[#11140F] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+        >
+          {isSyncing ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin text-[#0B5D2A]" />
+              <span>Completing verification...</span>
+            </>
+          ) : (
+            <>
+              <ShieldCheck className="w-4 h-4 text-[#0B5D2A]" strokeWidth={1.75} />
+              <span>Continue with Google, Email, or Phone</span>
+            </>
+          )}
+        </button>
+      </SignInButton>
+    </div>
+  );
+}
 
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { user, login, register } = useAuth();
+  const { user, login, register, loginWithClerk } = useAuth();
 
   const [authMode, setAuthMode] = useState('signin'); // 'signin' | 'signup'
   const [name, setName] = useState('');
@@ -272,6 +403,22 @@ export default function LoginPage() {
               )}
             </button>
           </form>
+
+          {/* Clerk Google / Email OTP / Phone OTP */}
+          {HAS_CLERK && (
+            <ClerkAuthSection
+              agrichainUser={user}
+              selectedRole={role}
+              onSelectRole={setRole}
+              isSubmitting={isSubmitting}
+              loginWithClerk={loginWithClerk}
+              onAuthenticated={(loggedUser) => {
+                const target = loggedUser?.role === 'manager' ? '/manager' : '/farmer';
+                navigate(target, { replace: true });
+              }}
+              onError={setFormError}
+            />
+          )}
 
           {/* Compact Quick Demo Selector */}
           <div className="mt-4 pt-4 border-t border-[#E5E7E7] flex items-center justify-between gap-2">

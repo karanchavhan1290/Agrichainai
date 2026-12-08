@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "dev",
+      "problemMatcher": [],
+      "label": "Start AgriChain AI Dev Server",
+      "detail": "Runs 'npm run dev' and starts local server at http://localhost:5173",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "type": "npm",
+      "script": "build",
+      "problemMatcher": [],
+      "label": "Build AgriChain AI for Production",
+      "detail": "Runs 'npm run build' to bundle production assets into dist/"
+    },
+    {
+      "type": "npm",
+      "script": "preview",
+      "problemMatcher": [],
+      "label": "Preview Production Build",
+      "detail": "Runs 'npm run preview' on production build"
+    }
+  ]
+}
+

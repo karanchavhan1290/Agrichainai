@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { api, getToken, setToken } from '../lib/api.js';
+import { invokeClerkSignOut } from '../lib/clerkBridge.js';
 
 const AuthContext = createContext(null);
 
@@ -55,18 +56,35 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const loginWithClerk = async (clerkPayload) => {
+    setError(null);
+    try {
+      const data = await api.clerkLogin(clerkPayload);
+      setUser(data.user);
+      return data.user;
+    } catch (err) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
   const logout = async () => {
     try {
       await api.logout();
     } catch (e) {
       // ignore
     } finally {
+      try {
+        await invokeClerkSignOut();
+      } catch {
+        // ignore Clerk signOut error
+      }
       setUser(null);
     }
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, error, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, error, login, register, loginWithClerk, logout }}>
       {children}
     </AuthContext.Provider>
   );

@@ -35,6 +35,27 @@
       "role": "farmer",
       "terminal": "Hubballi APMC Yard",
       "createdAt": "2026-12-08T09:36:26.106Z"
+    },
+    {
+      "id": "usr_1796726411648_9l5jy",
+      "name": "prajwal",
+      "email": "steamx1290@gmail.com",
+      "passwordHash": "0d3983f5aa3a8dfa9e8a2d2158943be5:b86192d63d3832ff609b8fe4babbc7a8c2b678b83ba120eaa04d35a6dc22186a3fa05c8e13cf355729eb3f565d892c3ffe4400d0908f74534c1f9bb685b0d134",
+      "role": "farmer",
+      "terminal": "Hubballi APMC Yard",
+      "createdAt": "2026-12-08T10:40:11.726Z"
+    },
+    {
+      "id": "usr_1796727446257_liur3",
+      "name": "Karan B Chavhan",
+      "email": "karanbchavhan782964@gmail.com",
+      "phone": null,
+      "role": "farmer",
+      "terminal": "Hubballi APMC Yard",
+      "authProvider": "clerk",
+      "clerkId": "user_3NBjdi9F5PXIKhC2pVspHQdXNzS",
+      "avatar": "https://img.clerk.com/eyJ0eXBlIjoicHJveHkiLCJzcmMiOiJodHRwczovL2ltYWdlcy5jbGVyay5kZXYvb2F1dGhfZ29vZ2xlL2ltZ18zTkJqZGZDQVJyY1BrenczVjVpZU1sbmRJaFkifQ",
+      "createdAt": "2026-12-08T10:57:26.257Z"
     }
   ],
   "sessions": [
@@ -648,6 +669,104 @@
     ]
   },
   "batches": [
+    {
+      "id": "GRP-HUB-2026-0669",
+      "cropName": "Grapes",
+      "variety": "Thompson Seedless / Sonaka",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": null,
+      "chamber": "Unassigned (Pending Approval)",
+      "optimalTemp": "0–2°C",
+      "currentTemp": "Ambient Inflow",
+      "humidity": "90–95%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 97,
+      "blemishPct": 1,
+      "shelfLifeDays": 45,
+      "status": "PENDING_APPROVAL",
+      "photoUrl": "/uploads/GRP-HUB-2026-0669.jpg",
+      "requestedAt": "2026-12-08T10:08:56.206Z",
+      "approvedAt": null,
+      "storedAt": null,
+      "dispatchedAt": null,
+      "inspectorNotes": null,
+      "inspectorName": null,
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "8 Dec, 03:38 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 97% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "Pending Inspection",
+          "actor": "APMC Manager",
+          "completed": false,
+          "detail": "Warehouse manager inspects harvest and assigns official certified grade."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "Pending Assignment",
+          "actor": "APMC Cold Chain",
+          "completed": false,
+          "detail": "Produce transferred to optimal temperature-controlled cold chamber."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "Awaiting Order",
+          "actor": "Marketplace Buyer",
+          "completed": false,
+          "detail": "Batch will be fulfilled and dispatched with certified APMC gate pass upon buyer order."
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "8 Dec, 03:38 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 97% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "Pending Inspection",
+          "actor": "APMC Manager",
+          "completed": false,
+          "detail": "Warehouse manager inspects harvest and assigns official certified grade."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "Pending Assignment",
+          "actor": "APMC Cold Chain",
+          "completed": false,
+          "detail": "Produce transferred to optimal temperature-controlled cold chamber."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "Awaiting Order",
+          "actor": "Marketplace Buyer",
+          "completed": false,
+          "detail": "Batch will be fulfilled and dispatched with certified APMC gate pass upon buyer order."
+        }
+      ]
+    },
     {
       "id": "GRP-HUB-2026-0934",
       "cropName": "Grapes",
@@ -4261,6 +4380,10 @@
     }
   ],
   "revokedTokens": [
+    "98b127d664b864bcd4ff0594",
+    "f9084d2c4c7740bc7d68bed4",
+    "7476b91f3751caa5bb650d18",
+    "e80253cf1bf51f4de1ede397",
     "2d1a7b9c97691b6348d62f41",
     "82c684246cf6c480ff5c61da",
     "1f3ebcba7d624b0128c59771",

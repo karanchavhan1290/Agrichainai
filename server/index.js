@@ -4,10 +4,39 @@ import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
+import { verifyToken } from '@clerk/backend';
 import { ensureSeededDatabase } from './seedDb.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Zero-dependency .env loader (does not override existing process.env vars)
+(function loadLocalEnv() {
+  try {
+    const envPath = path.resolve(__dirname, '../.env');
+    if (!fs.existsSync(envPath)) return;
+    const lines = fs.readFileSync(envPath, 'utf-8').split(/\r?\n/);
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed || trimmed.startsWith('#')) continue;
+      const eqIdx = trimmed.indexOf('=');
+      if (eqIdx <= 0) continue;
+      const key = trimmed.slice(0, eqIdx).trim();
+      let val = trimmed.slice(eqIdx + 1).trim();
+      if (
+        (val.startsWith('"') && val.endsWith('"')) ||
+        (val.startsWith("'") && val.endsWith("'"))
+      ) {
+        val = val.slice(1, -1);
+      }
+      if (key && process.env[key] === undefined) {
+        process.env[key] = val;
+      }
+    }
+  } catch {
+    // Ignore missing or unreadable .env
+  }
+})();
 const DB_FILE = process.env.AGRICHAIN_DB_FILE
   ? path.resolve(process.env.AGRICHAIN_DB_FILE)
   : path.join(__dirname, 'data', 'db.json');
@@ -355,8 +384,11 @@ function authenticate(req, res, next) {
     id: user.id,
     name: user.name,
     email: user.email,
+    phone: user.phone || null,
     role: user.role,
-    terminal: user.terminal
+    terminal: user.terminal,
+    avatar: user.avatar || null,
+    authProvider: user.authProvider || 'local',
   };
   req.authToken = token;
   req.jwtClaims = jwtClaims;
@@ -382,6 +414,141 @@ function requireRole(...allowedRoles) {
 // ==========================================
 // 1. AUTH API
 // ==========================================
+
+app.get('/api/auth/config', (req, res) => {
+  return res.json({
+    clerkPublishableKey:
+      process.env.VITE_CLERK_PUBLISHABLE_KEY || process.env.CLERK_PUBLISHABLE_KEY || '',
+  });
+});
+
+app.post('/api/auth/clerk', async (req, res) => {
+  try {
+    const { token, email, phone, name, avatar, role } = req.body || {};
+    if (!token || typeof token !== 'string' || !token.trim()) {
+      return res.status(400).json({ error: 'Clerk session token is required' });
+    }
+
+    const secretKey = process.env.CLERK_SECRET_KEY;
+    if (!secretKey) {
+      return res.status(500).json({ error: 'Clerk authentication is not configured on the server' });
+    }
+
+    let verified;
+    try {
+      verified = await verifyToken(token.trim(), { secretKey });
+    } catch (verifyErr) {
+      console.warn('Clerk verifyToken failed:', verifyErr?.message || verifyErr);
+      return res.status(401).json({ error: 'Invalid or expired Clerk session token' });
+    }
+
+    const clerkUserId = verified?.sub;
+    if (!clerkUserId) {
+      return res.status(401).json({ error: 'Invalid Clerk token subject' });
+    }
+
+    let resolvedEmail = typeof email === 'string' && email.trim() ? email.trim() : null;
+    let resolvedPhone = typeof phone === 'string' && phone.trim() ? phone.trim() : null;
+    let resolvedName = typeof name === 'string' && name.trim() ? name.trim() : null;
+    let resolvedAvatar = typeof avatar === 'string' && avatar.trim() ? avatar.trim() : null;
+
+    // Fetch profile from Clerk Backend API when email/phone wasn't supplied
+    if (!resolvedEmail && !resolvedPhone) {
+      try {
+        const clerkRes = await fetch(
+          `https://api.clerk.com/v1/users/${encodeURIComponent(clerkUserId)}`,
+          {
+            headers: {
+              Authorization: `Bearer ${secretKey}`,
+            },
+          }
+        );
+        if (clerkRes.ok) {
+          const clerkProfile = await clerkRes.json();
+          const primaryEmailObj =
+            (clerkProfile.email_addresses || []).find(
+              (e) => e.id === clerkProfile.primary_email_address_id
+            ) || (clerkProfile.email_addresses || [])[0];
+          const primaryPhoneObj =
+            (clerkProfile.phone_numbers || []).find(
+              (p) => p.id === clerkProfile.primary_phone_number_id
+            ) || (clerkProfile.phone_numbers || [])[0];
+          resolvedEmail = primaryEmailObj?.email_address || resolvedEmail;
+          resolvedPhone = primaryPhoneObj?.phone_number || resolvedPhone;
+          if (!resolvedName) {
+            const fullName = `${clerkProfile.first_name || ''} ${clerkProfile.last_name || ''}`.trim();
+            resolvedName = fullName || clerkProfile.username || null;
+          }
+          if (!resolvedAvatar && clerkProfile.image_url) {
+            resolvedAvatar = clerkProfile.image_url;
+          }
+        }
+      } catch (fetchErr) {
+        console.warn('Clerk profile fetch fallback failed:', fetchErr?.message || fetchErr);
+      }
+    }
+
+    const cleanRoleInput = typeof role === 'string' ? role.trim().toLowerCase() : 'farmer';
+    const cleanRole = ['farmer', 'manager'].includes(cleanRoleInput) ? cleanRoleInput : 'farmer';
+    const normalizedEmail = resolvedEmail
+      ? resolvedEmail.toLowerCase()
+      : `${clerkUserId}@phone.agrichain.local`;
+
+    const db = readDb();
+    let user = db.users.find(
+      (u) =>
+        u.clerkId === clerkUserId ||
+        (u.email && u.email.toLowerCase() === normalizedEmail)
+    );
+
+    if (user) {
+      user.clerkId = clerkUserId;
+      user.phone = resolvedPhone || user.phone || null;
+      user.avatar = resolvedAvatar || user.avatar || null;
+      if (!user.authProvider) {
+        user.authProvider = 'clerk';
+      }
+      writeDb(db);
+    } else {
+      const defaultTerminal =
+        cleanRole === 'manager' ? 'Hubballi Cold Terminal WH-HUB-01' : 'Hubballi APMC Yard';
+      const fallbackDisplayName = resolvedEmail
+        ? resolvedEmail.split('@')[0]
+        : resolvedPhone || 'AgriChain User';
+      user = {
+        id: `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+        name: (resolvedName || fallbackDisplayName).slice(0, 80),
+        email: normalizedEmail,
+        phone: resolvedPhone || null,
+        role: cleanRole,
+        terminal: defaultTerminal,
+        authProvider: 'clerk',
+        clerkId: clerkUserId,
+        avatar: resolvedAvatar || null,
+        createdAt: new Date().toISOString(),
+      };
+      db.users.push(user);
+      writeDb(db);
+    }
+
+    const jwtToken = signJwt(user);
+    const safeUser = {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      phone: user.phone || null,
+      role: user.role,
+      terminal: user.terminal,
+      avatar: user.avatar || null,
+      authProvider: user.authProvider || 'clerk',
+    };
+
+    return res.json({ token: jwtToken, user: safeUser });
+  } catch (err) {
+    console.error('Clerk auth error:', err);
+    return res.status(500).json({ error: 'Failed to authenticate with Clerk' });
+  }
+});
 
 app.post('/api/auth/register', (req, res) => {
   try {

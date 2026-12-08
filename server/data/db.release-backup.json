@@ -1,0 +1,3014 @@
+{
+  "users": [
+    {
+      "id": "usr_farmer_01",
+      "name": "Ramesh Patil",
+      "email": "ramesh@agrichain.in",
+      "passwordHash": "3eee334c3bee15503235d22d4cff2d1e:a866a4525656d2f3a5a4f65857340fac9e64eb6d1c88cbaf6fa742e83623758f0f3cb7ed603ad008664d4ae9e58c0fec423d33df645310d2898da35b4e75bc97",
+      "role": "farmer",
+      "terminal": "Hubballi APMC Yard",
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "usr_manager_01",
+      "name": "Suresh Deshmukh",
+      "email": "suresh@apmc.in",
+      "passwordHash": "d90e457ec696f565896dfdb280dbf180:51e5c88b76787fd6091912007c081d7990d1667432eee814bf9964a6e5284139e55af740b67414e59ca196de2b883df0155d7a32ca11c3c81eae94f9b4a8c19f",
+      "role": "manager",
+      "terminal": "Hubballi Cold Terminal WH-HUB-01",
+      "createdAt": "2026-11-01T08:00:00.000Z"
+    },
+    {
+      "id": "usr_1796364614927_7kfm7",
+      "name": "karan",
+      "email": "karan@agricahin.in",
+      "passwordHash": "4b34b3da0293593f4b5cb918611c00f6:7b30b92fef126121dc704ce3e9ca7200e9297c4d365c5447934a4c560f902cad4c14cc1ab9f00d83f88de6dfd142bb80fa4475b26228d9555e5eabcb694b3c55",
+      "role": "farmer",
+      "terminal": "Hubballi APMC Yard",
+      "createdAt": "2026-12-04T06:10:15.015Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "94fe39e18a184a214cd68f727d621f074f68d3d2809b3ea8d935355de5a7e295",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T04:12:11.701Z"
+    },
+    {
+      "token": "15491b942dda7fdb3661179751d3e0043ea65f5c5eb6d4843191491708123746",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T04:12:11.813Z"
+    },
+    {
+      "token": "8f325e2b5f98f98de00c889a9399c3a5b8b6330bb090453bdbb5f9da523c4f45",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T05:39:47.733Z"
+    },
+    {
+      "token": "23e59ef8d9a591e5e6c352edbfe4541521417db28cd039c112aff7e646b80130",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T05:48:37.922Z"
+    },
+    {
+      "token": "a161888fca7bdb1b5ce63d41bd7cc9505c92b771e87260074ca80450153a7bbd",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T09:49:10.614Z"
+    },
+    {
+      "token": "cf732c49d7a51629c62e57ca3491be423442e78630b2e6d440b61946d96d8db8",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T09:52:42.968Z"
+    },
+    {
+      "token": "e71badefb871fcbb3f5f5ef6435f877a8c00f9fd0f56a835f4e3391cec0b36b4",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T09:58:40.780Z"
+    },
+    {
+      "token": "b8827fd6351c74124b5f3c8e1f9b7c9e83cd4011639a0bdfdf6a5107cd99f4c4",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T09:58:40.922Z"
+    },
+    {
+      "token": "63e35348bfbe3ae182554c7d9de7bcdaed99d19aeb7a82fdb484f5f857151392",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T13:14:41.272Z"
+    },
+    {
+      "token": "1d4051d4ad59095950f08f0b8c5b858ac1eb13277c1664ae329471fad5212065",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T13:17:43.672Z"
+    },
+    {
+      "token": "f3f494eb1f1b406c21d70aa7a6fc40f594d27b4bb659e5c27cbecdecaad70cec",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T13:24:44.400Z"
+    },
+    {
+      "token": "fdbf0ea0884a9f0464d52e50fa4390c9034dc16c48e9995f0db84356dcceaf0b",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T13:36:58.897Z"
+    },
+    {
+      "token": "c9effa5bca2267942b59c41c684c2eabaec0895bfbaa369ffa0bea31a1e850ea",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T13:40:21.441Z"
+    },
+    {
+      "token": "a84711db2139af703fd92eed865eae3771d529d3e3fa25446288f0ccd77dd4bd",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T14:04:52.726Z"
+    },
+    {
+      "token": "9b6fb2e4221e4dd311611e1cf9485eb9e3e737f28e8d0713f2b52ba0a2a2ec7c",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T14:08:56.700Z"
+    },
+    {
+      "token": "64e0fd881360e9a219902bd05a823b442b00ebf2290ef68f1a4258ab5a55dec5",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T15:39:31.770Z"
+    },
+    {
+      "token": "999849e478353c411ac7dbd6ea6d7bb1f0dcc8d53ca83d814dc9c629a20c1477",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T15:54:03.144Z"
+    },
+    {
+      "token": "eb563e816da380d204db5a8e896a3f70a8196f47c61e7306e166cfbb404f0e4e",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T15:54:41.547Z"
+    },
+    {
+      "token": "003b7027535f1ec9bff3f7b221d5aa41e61993d5bf9eb9d2cb798640444e49b3",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T15:54:46.857Z"
+    },
+    {
+      "token": "37c259d4248c4bacc02f7be7242b499e3e8bf7da123d12636b253677933f24a4",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T15:55:46.691Z"
+    },
+    {
+      "token": "4192d2ce7882041e61d74fe5cf10219b81b1e7d5c8247102a34e560c812f6495",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T15:55:51.952Z"
+    },
+    {
+      "token": "48e95d656834676371a42747b4df35783710a9f38a1a15631a8fb71d7404643f",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T15:56:03.216Z"
+    },
+    {
+      "token": "a6eed9893c3f1044f581fd29aea6464250e5883b64654e3b88df8b1e003c0244",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T15:56:08.478Z"
+    },
+    {
+      "token": "d0fba6aa419b3d0bc85cc1164c933297ee5d333f85fce23ec855b293e397bb35",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T16:26:54.471Z"
+    },
+    {
+      "token": "e9ae42ddf8d517c6f2d77ca2c423f475aef36279a0b5b4c9a12f8cbbdaa1ec81",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T16:27:12.940Z"
+    },
+    {
+      "token": "fd413fa4f268c2e7b4b331980da48d3c64b2fab4db0d1f7c665eb24381e656f6",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T16:27:15.571Z"
+    },
+    {
+      "token": "a0c2814342e17eda5dd02e88a256b014ba27c1b2236bc81416772121b300b6ab",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T16:27:37.317Z"
+    },
+    {
+      "token": "f9ba402143919613dce8e8d93c236906e7ad48fc634579aff335421389d22e60",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T16:27:39.919Z"
+    },
+    {
+      "token": "ba3d7e9a9a9ad1ed16ee5a93d85f0540818ecb5838c57c3bd08eed8ea2979d5c",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T16:27:44.394Z"
+    },
+    {
+      "token": "f9438bea0698515ce92100f89a07b81410e4620634906a9db06a07fd064dcdb7",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T16:27:46.913Z"
+    },
+    {
+      "token": "f73fc8c1ce46034ea4899deedea2e6844eaa9e7e8e8fe9fc4b21ffc2aca07c5e",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T16:59:55.651Z"
+    },
+    {
+      "token": "586971ff7a7a8df4b8075ebef3f1c515cdc9d9b19ab99561ec78c74b1a33cc2e",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T17:01:56.998Z"
+    },
+    {
+      "token": "39d5a70bf2798331214f7058562e96df44f5775d91b65c6f3cd54a33eee18e24",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T17:17:56.530Z"
+    },
+    {
+      "token": "5173f54ce5829baa50f2f1f768d9ba24e2476d96f43066339811c2746398c01e",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T17:18:55.326Z"
+    },
+    {
+      "token": "cecd3b1b4d3b45d439c8bd79ce6c95c06b6d5dc2fa76369e4e2d7fc045d204dc",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:21:08.457Z"
+    },
+    {
+      "token": "cf2b998d9a2a18b77aeb5f8189ba351016ba3b6341df5d34fc970897a76e731b",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:25:53.683Z"
+    },
+    {
+      "token": "92193a633b4ff7436725bdf93f17a84da9c41764f97385326e63f93b84e17f95",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:26:28.956Z"
+    },
+    {
+      "token": "543811a0aeae29437ae3002465c34eafdd49a57fa7cac63d9dac82cd456774fb",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:34:50.000Z"
+    },
+    {
+      "token": "bf8e42af9ff48e022a8d280efad460f89b91c08686fcf028022830c5645530e6",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:35:27.187Z"
+    },
+    {
+      "token": "260d8f983cb049eb3d94b74d42b43dcd6a8995106ba5c52a4dd3906bfc32079d",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:37:57.680Z"
+    },
+    {
+      "token": "2e4e853aae2352093166fe9090be03d74bc2641bd474ce68e5b31bbce440e49f",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:40:42.379Z"
+    },
+    {
+      "token": "b4969644d8b3ded549b8ecb66d22820a08e1b2bc68f88401f609beb36c27c688",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:41:30.012Z"
+    },
+    {
+      "token": "713345e8358f3a14e4c0be3f24f00132832326ab1519967c2578946501fac36a",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T17:41:46.588Z"
+    },
+    {
+      "token": "395e601cf1f8d48c245e48a1e9132752c9581aed5d6c3954a45d2d45b2861aed",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T19:20:46.341Z"
+    },
+    {
+      "token": "ac240087c89cbea722829718c08faaa489f531abc6923b341f44fa9aeb309e0c",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:40:18.230Z"
+    },
+    {
+      "token": "d04ca6bb30e077f61d44aa5e398164c87bdea9b088301ada134132ce89319c5f",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T19:40:18.375Z"
+    },
+    {
+      "token": "24bea4c104b525fb012abdb075120b8dab31e1f3ceea37ba537d889d3cba7732",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:42:24.135Z"
+    },
+    {
+      "token": "a252a74e5cbe6151569994579ca89bc2262d2afeda08a8013c9b49de1542ee29",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:43:01.343Z"
+    },
+    {
+      "token": "383b29eaaa2a76785044cf2d29d3c7f257cb03cb974a26f6c0c4d64cd81c3f29",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:43:43.615Z"
+    },
+    {
+      "token": "e55ccb19332f888d7e0b2b3bfda1a37abd440792036f416f5edacecc87485407",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:44:07.230Z"
+    },
+    {
+      "token": "8da90dfee2c04d98dacf1887053cfcf99397c920de44293f066179c61238d993",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T19:44:08.937Z"
+    },
+    {
+      "token": "bd08998d7ad633d899371e6771cd02ea7218f2372819a08eb6e48fb5c7deaab3",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:44:50.945Z"
+    },
+    {
+      "token": "5ba9862102fa30c5b840b35c457bcf4cc5384d8791ec43a766f26700ad5e4120",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T19:45:58.568Z"
+    },
+    {
+      "token": "5c81557ab5fa9d70e26776c66729bb9a07039e115c6a6bff1482704340f93efe",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-04T19:46:46.015Z"
+    },
+    {
+      "token": "ddf35bc7b6274e1b3f7c42c15c0c9c1c52ac8ba25a1b084f7bfac2297ff38d40",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:47:23.560Z"
+    },
+    {
+      "token": "6da70b31410efe54c4010fc45f47e352dfee0a812bc7af4065fc5fdad540124d",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-04T19:47:39.159Z"
+    },
+    {
+      "token": "13786aee2799d1a5260f6ff9c91061d34af9a9f2409ea59e1c333bf416fd8ba8",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-06T12:34:41.691Z"
+    },
+    {
+      "token": "b70c564603f57bf5c7a83d098db0f93898fcb8f0202df3bd414f1706995df2b9",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-06T12:39:15.615Z"
+    },
+    {
+      "token": "7aa3f938fc8376c623f75d0832e3b9992871a276a6afbfb70705a4cbf0c6c7fd",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-06T12:42:46.274Z"
+    },
+    {
+      "token": "66a2d6b6db8ce730da61adda3b47d566ae54c8b38033ce45175c1712e6aea7ef",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-06T12:42:47.225Z"
+    },
+    {
+      "token": "bfc3e3b857d7eced0c38cb10c43455dbb6694a595da1b14a72d9908b34be2bb3",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-06T12:48:33.339Z"
+    },
+    {
+      "token": "638dc4c2d9e42c3a6b66cf9e5b42a0a7f3e9c22337b15aec87ec1208f53f2f22",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-06T12:49:49.639Z"
+    },
+    {
+      "token": "853b7d69f2b541f3e34d475ae8b9a3c19042f7d30d0f70d96460a51cfd9e6494",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-06T12:59:11.161Z"
+    },
+    {
+      "token": "89d849ace2ce8cf99411f48e8d107194704e2349e18114d74bc6d95ae3de31c9",
+      "userId": "usr_farmer_01",
+      "createdAt": "2026-12-06T13:30:13.022Z"
+    },
+    {
+      "token": "1615f68a35a2ac48f3fd034e19bd65fd1707702dbc07f7247f77466d71152ad3",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-06T17:21:43.214Z"
+    },
+    {
+      "token": "0e731409f2f4df731c571482c29cb396247cc31c0ffdca80e23f71ef0205b8db",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-06T17:25:34.495Z"
+    },
+    {
+      "token": "61e4e8de1ea641a8aa23a4c8d5c419cadf0a6930a3930cb733f0916554ef52c0",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-06T17:26:15.987Z"
+    },
+    {
+      "token": "9d9cee11c68a85e1d3f782e148a02832dcc3881ba5d8be7f800a5e350ac368a5",
+      "userId": "usr_manager_01",
+      "createdAt": "2026-12-07T06:23:08.635Z"
+    }
+  ],
+  "chambers": [
+    {
+      "id": "Bay A1",
+      "name": "Chamber Bay A1",
+      "temp": "11.2°C",
+      "targetTemp": "11°C",
+      "humidity": "88%",
+      "capacityTon": 30,
+      "usedTon": 1.5,
+      "crop": "Tomato",
+      "status": "Optimal"
+    },
+    {
+      "id": "Bay A2",
+      "name": "Chamber Bay A2",
+      "temp": "11.0°C",
+      "targetTemp": "11°C",
+      "humidity": "86%",
+      "capacityTon": 30,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    },
+    {
+      "id": "Bay A3",
+      "name": "Chamber Bay A3",
+      "temp": "1.6°C",
+      "targetTemp": "1.5°C",
+      "humidity": "68%",
+      "capacityTon": 40,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    },
+    {
+      "id": "Bay A4",
+      "name": "Chamber Bay A4",
+      "temp": "1.5°C",
+      "targetTemp": "1.5°C",
+      "humidity": "66%",
+      "capacityTon": 30,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    },
+    {
+      "id": "Bay B1",
+      "name": "Chamber Bay B1",
+      "temp": "3.5°C",
+      "targetTemp": "3.5°C",
+      "humidity": "92%",
+      "capacityTon": 35,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    },
+    {
+      "id": "Bay B2",
+      "name": "Chamber Bay B2",
+      "temp": "3.6°C",
+      "targetTemp": "3.5°C",
+      "humidity": "92%",
+      "capacityTon": 50,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    },
+    {
+      "id": "Bay B3",
+      "name": "Chamber Bay B3",
+      "temp": "11.0°C",
+      "targetTemp": "11°C",
+      "humidity": "87%",
+      "capacityTon": 35,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    },
+    {
+      "id": "Bay B4",
+      "name": "Chamber Bay B4",
+      "temp": "3.5°C",
+      "targetTemp": "3.5°C",
+      "humidity": "91%",
+      "capacityTon": 30,
+      "usedTon": 0,
+      "crop": "Empty / Ready",
+      "status": "Ready"
+    }
+  ],
+  "prices": {
+    "Tomato": [
+      {
+        "day": "16 Nov",
+        "Hubballi": 2100,
+        "Dharwad": 2080,
+        "Belagavi": 2050,
+        "Bengaluru Yeshwanthpur": 2350
+      },
+      {
+        "day": "17 Nov",
+        "Hubballi": 2150,
+        "Dharwad": 2120,
+        "Belagavi": 2080,
+        "Bengaluru Yeshwanthpur": 2380
+      },
+      {
+        "day": "18 Nov",
+        "Hubballi": 2200,
+        "Dharwad": 2170,
+        "Belagavi": 2120,
+        "Bengaluru Yeshwanthpur": 2420
+      },
+      {
+        "day": "19 Nov",
+        "Hubballi": 2280,
+        "Dharwad": 2230,
+        "Belagavi": 2160,
+        "Bengaluru Yeshwanthpur": 2450
+      },
+      {
+        "day": "20 Nov",
+        "Hubballi": 2350,
+        "Dharwad": 2310,
+        "Belagavi": 2210,
+        "Bengaluru Yeshwanthpur": 2490
+      },
+      {
+        "day": "21 Nov",
+        "Hubballi": 2410,
+        "Dharwad": 2360,
+        "Belagavi": 2260,
+        "Bengaluru Yeshwanthpur": 2540
+      },
+      {
+        "day": "Today",
+        "Hubballi": 2450,
+        "Dharwad": 2400,
+        "Belagavi": 2300,
+        "Bengaluru Yeshwanthpur": 2580
+      }
+    ],
+    "Onion": [
+      {
+        "day": "16 Nov",
+        "Hubballi": 2500,
+        "Dharwad": 2540,
+        "Belagavi": 2480,
+        "Bengaluru Yeshwanthpur": 2700
+      },
+      {
+        "day": "17 Nov",
+        "Hubballi": 2550,
+        "Dharwad": 2590,
+        "Belagavi": 2520,
+        "Bengaluru Yeshwanthpur": 2750
+      },
+      {
+        "day": "18 Nov",
+        "Hubballi": 2620,
+        "Dharwad": 2660,
+        "Belagavi": 2580,
+        "Bengaluru Yeshwanthpur": 2800
+      },
+      {
+        "day": "19 Nov",
+        "Hubballi": 2680,
+        "Dharwad": 2710,
+        "Belagavi": 2640,
+        "Bengaluru Yeshwanthpur": 2850
+      },
+      {
+        "day": "20 Nov",
+        "Hubballi": 2740,
+        "Dharwad": 2780,
+        "Belagavi": 2700,
+        "Bengaluru Yeshwanthpur": 2900
+      },
+      {
+        "day": "21 Nov",
+        "Hubballi": 2780,
+        "Dharwad": 2820,
+        "Belagavi": 2740,
+        "Bengaluru Yeshwanthpur": 2950
+      },
+      {
+        "day": "Today",
+        "Hubballi": 2800,
+        "Dharwad": 2850,
+        "Belagavi": 2760,
+        "Bengaluru Yeshwanthpur": 2980
+      }
+    ],
+    "Potato": [
+      {
+        "day": "16 Nov",
+        "Hubballi": 1950,
+        "Dharwad": 1930,
+        "Belagavi": 1980,
+        "Bengaluru Yeshwanthpur": 2150
+      },
+      {
+        "day": "17 Nov",
+        "Hubballi": 1980,
+        "Dharwad": 1960,
+        "Belagavi": 2010,
+        "Bengaluru Yeshwanthpur": 2180
+      },
+      {
+        "day": "18 Nov",
+        "Hubballi": 2010,
+        "Dharwad": 1990,
+        "Belagavi": 2040,
+        "Bengaluru Yeshwanthpur": 2210
+      },
+      {
+        "day": "19 Nov",
+        "Hubballi": 2040,
+        "Dharwad": 2020,
+        "Belagavi": 2070,
+        "Bengaluru Yeshwanthpur": 2240
+      },
+      {
+        "day": "20 Nov",
+        "Hubballi": 2060,
+        "Dharwad": 2040,
+        "Belagavi": 2090,
+        "Bengaluru Yeshwanthpur": 2270
+      },
+      {
+        "day": "21 Nov",
+        "Hubballi": 2080,
+        "Dharwad": 2060,
+        "Belagavi": 2120,
+        "Bengaluru Yeshwanthpur": 2300
+      },
+      {
+        "day": "Today",
+        "Hubballi": 2100,
+        "Dharwad": 2080,
+        "Belagavi": 2140,
+        "Bengaluru Yeshwanthpur": 2320
+      }
+    ]
+  },
+  "batches": [
+    {
+      "id": "TOM-HUB-2026-0391",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0391.jpg",
+      "requestedAt": "2026-12-07T06:22:53.014Z",
+      "approvedAt": "2026-12-07T06:23:35.971Z",
+      "storedAt": "2026-12-07T06:23:47.943Z",
+      "dispatchedAt": "2026-12-07T06:25:10.399Z",
+      "inspectorNotes": "[AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "7 Dec, 11:52 am",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "7 Dec, 11:53 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "7 Dec, 11:53 am",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "7 Dec, 11:55 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-5267 · ₹2580/qtl"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "7 Dec, 11:52 am",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "7 Dec, 11:53 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "7 Dec, 11:53 am",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "7 Dec, 11:55 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-5267 · ₹2580/qtl"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2580,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-5267",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2580,
+        "grossSettlementValue": 38700,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-07T06:25:10.399Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "IN_TRANSIT",
+        "deliveredAt": null
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0788",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 91,
+      "blemishPct": 4.7,
+      "shelfLifeDays": 21,
+      "status": "IN_STORAGE",
+      "photoUrl": "/uploads/TOM-HUB-2026-0788.jpg",
+      "requestedAt": "2026-12-06T17:49:19.789Z",
+      "approvedAt": "2026-12-06T17:49:58.991Z",
+      "storedAt": "2026-12-06T17:50:00.111Z",
+      "dispatchedAt": null,
+      "inspectorNotes": "Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 11:19 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 91% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 11:19 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 11:20 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "Awaiting Order",
+          "actor": "Marketplace Buyer",
+          "completed": false,
+          "detail": "Batch will be fulfilled and dispatched with certified APMC gate pass upon buyer order."
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 11:19 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 91% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 11:19 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 11:20 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "Awaiting Order",
+          "actor": "Marketplace Buyer",
+          "completed": false,
+          "detail": "Batch will be fulfilled and dispatched with certified APMC gate pass upon buyer order."
+        }
+      ]
+    },
+    {
+      "id": "TOM-HUB-2026-0578",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 56,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0578.jpg",
+      "requestedAt": "2026-12-06T17:37:33.411Z",
+      "approvedAt": "2026-12-06T17:37:55.959Z",
+      "storedAt": "2026-12-06T17:37:56.996Z",
+      "dispatchedAt": "2026-12-06T17:49:51.263Z",
+      "inspectorNotes": "Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 7000,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 11:07 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 11:07 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 11:07 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 11:19 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-6696 · ₹2536/qtl"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 11:07 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 11:07 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 11:07 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 11:19 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-6696 · ₹2536/qtl"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2536,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-6696",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2536,
+        "grossSettlementValue": 142016,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 5.6,
+        "dispatchedAt": "2026-12-06T17:49:51.263Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "IN_TRANSIT",
+        "deliveredAt": null
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0644",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 32,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0644.jpg",
+      "requestedAt": "2026-12-06T13:09:49.390Z",
+      "approvedAt": "2026-12-06T13:10:52.671Z",
+      "storedAt": "2026-12-06T13:10:54.334Z",
+      "dispatchedAt": "2026-12-06T13:11:03.698Z",
+      "inspectorNotes": "[AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 4000,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 06:39 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 06:40 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 06:40 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:41 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4990 · ₹2575/qtl"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 06:39 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 06:40 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 06:40 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:41 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4990 · ₹2575/qtl"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2575,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-4990",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2575,
+        "grossSettlementValue": 82400,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 3.2,
+        "dispatchedAt": "2026-12-06T13:11:03.698Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "IN_TRANSIT",
+        "deliveredAt": null
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0533",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 17,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0533.jpg",
+      "requestedAt": "2026-12-06T12:59:55.692Z",
+      "approvedAt": "2026-12-06T13:00:36.409Z",
+      "storedAt": "2026-12-06T13:00:37.665Z",
+      "dispatchedAt": "2026-12-06T13:01:44.944Z",
+      "inspectorNotes": "[AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 2125,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 06:29 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 06:30 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 06:30 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:31 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-1352 · ₹2580/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "6 Dec, 06:31 pm",
+          "timestamp": "2026-12-06T13:01:40.690Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 76% freshness (Monitor Closely) — Minor wear observed; monitor closely."
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:38 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-1352"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 06:29 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 06:30 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 06:30 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:31 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-1352 · ₹2580/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "6 Dec, 06:31 pm",
+          "timestamp": "2026-12-06T13:01:40.690Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 76% freshness (Monitor Closely) — Minor wear observed; monitor closely."
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:38 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-1352"
+        }
+      ],
+      "lastQualityCheck": {
+        "id": "CHK-100690",
+        "checkedAt": "2026-12-06T13:01:40.690Z",
+        "checkedBy": "Suresh Deshmukh",
+        "observedFreshness": 76,
+        "condition": "MONITOR",
+        "notes": "Minor wear observed; monitor closely.",
+        "chamberName": "Chamber Bay A1",
+        "chamberTemp": "11.2°C"
+      },
+      "qualityChecks": [
+        {
+          "id": "CHK-100690",
+          "checkedAt": "2026-12-06T13:01:40.690Z",
+          "checkedBy": "Suresh Deshmukh",
+          "observedFreshness": 76,
+          "condition": "MONITOR",
+          "notes": "Minor wear observed; monitor closely.",
+          "chamberName": "Chamber Bay A1",
+          "chamberTemp": "11.2°C"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2580,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-1352",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2580,
+        "grossSettlementValue": 43860,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.7,
+        "dispatchedAt": "2026-12-06T13:01:44.944Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:08:01.059Z"
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0878",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 50,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0878.jpg",
+      "requestedAt": "2026-12-06T12:55:52.645Z",
+      "approvedAt": "2026-12-06T13:01:01.712Z",
+      "storedAt": "2026-12-06T13:01:02.738Z",
+      "dispatchedAt": "2026-12-06T13:08:37.251Z",
+      "inspectorNotes": "[AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 6250,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 06:25 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 06:31 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 06:31 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:38 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-2390 · ₹2580/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 10:56 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-2390"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "6 Dec, 06:25 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "6 Dec, 06:31 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. [AI Verified: 98% Fresh] Physical inspection confirmed Grade A quality. Firm skin, uniform coloration, suitable for extended cold storage."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "6 Dec, 06:31 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:38 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-2390 · ₹2580/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 10:56 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-2390"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2580,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-2390",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2580,
+        "grossSettlementValue": 129000,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 5,
+        "dispatchedAt": "2026-12-06T13:08:37.251Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T17:26:44.251Z"
+      }
+    },
+    {
+      "id": "POT-HUB-2026-0930",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 55,
+      "durationMonths": 3,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade B",
+      "grade": "Grade B",
+      "freshnessScore": 77,
+      "blemishPct": 8,
+      "shelfLifeDays": 82,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/POT-HUB-2026-0930.jpg",
+      "requestedAt": "2026-12-04T17:20:59.499Z",
+      "approvedAt": "2026-12-04T17:46:04.176Z",
+      "storedAt": "2026-12-04T17:46:05.351Z",
+      "dispatchedAt": "2026-12-04T19:22:27.096Z",
+      "inspectorNotes": "[AI Verified: 77% Fresh] Physical inspection confirmed Grade B quality. Minor surface blemishes or early wear observed — standard cold storage recommended.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 6875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 10:50 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 77% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:16 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. [AI Verified: 77% Fresh] Physical inspection confirmed Grade B quality. Minor surface blemishes or early wear observed — standard cold storage recommended."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:16 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "5 Dec, 12:52 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-5953 · ₹2320/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "5 Dec, 12:52 am",
+          "timestamp": "2026-12-04T19:22:24.317Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 77% freshness (Monitor Closely) — Minor wear — monitor bay"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-5953"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 10:50 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 77% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:16 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. [AI Verified: 77% Fresh] Physical inspection confirmed Grade B quality. Minor surface blemishes or early wear observed — standard cold storage recommended."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:16 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "5 Dec, 12:52 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-5953 · ₹2320/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "5 Dec, 12:52 am",
+          "timestamp": "2026-12-04T19:22:24.317Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 77% freshness (Monitor Closely) — Minor wear — monitor bay"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-5953"
+        }
+      ],
+      "lastQualityCheck": {
+        "id": "CHK-144317",
+        "checkedAt": "2026-12-04T19:22:24.317Z",
+        "checkedBy": "Suresh Deshmukh",
+        "observedFreshness": 77,
+        "condition": "MONITOR",
+        "notes": "Minor wear — monitor bay",
+        "chamberName": "Chamber Bay A1",
+        "chamberTemp": "11.2°C"
+      },
+      "qualityChecks": [
+        {
+          "id": "CHK-144317",
+          "checkedAt": "2026-12-04T19:22:24.317Z",
+          "checkedBy": "Suresh Deshmukh",
+          "observedFreshness": 77,
+          "condition": "MONITOR",
+          "notes": "Minor wear — monitor bay",
+          "chamberName": "Chamber Bay A1",
+          "chamberTemp": "11.2°C"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2320,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-5953",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2320,
+        "grossSettlementValue": 127600,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 5.5,
+        "dispatchedAt": "2026-12-04T19:22:27.096Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:56.344Z"
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0994",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade B",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0994.jpg",
+      "requestedAt": "2026-12-04T17:19:50.415Z",
+      "approvedAt": "2026-12-04T17:20:15.976Z",
+      "storedAt": "2026-12-04T17:20:16.935Z",
+      "dispatchedAt": "2026-12-04T19:23:59.880Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 10:49 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 10:50 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 10:50 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "5 Dec, 12:53 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-3706 · ₹2580/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-3706"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 10:49 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 10:50 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 10:50 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "5 Dec, 12:53 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-3706 · ₹2580/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-3706"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2580,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-3706",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2580,
+        "grossSettlementValue": 38700,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T19:23:59.880Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:56.716Z"
+      }
+    },
+    {
+      "id": "POT-HUB-2026-0682",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 95,
+      "blemishPct": 1,
+      "shelfLifeDays": 119,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/POT-HUB-2026-0682.jpg",
+      "requestedAt": "2026-12-04T16:28:44.152Z",
+      "approvedAt": "2026-12-04T16:29:18.808Z",
+      "storedAt": "2026-12-04T16:29:19.690Z",
+      "dispatchedAt": "2026-12-04T19:32:29.249Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 09:58 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 95% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "5 Dec, 01:02 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-1115 · ₹2320/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "4 Dec, 10:26 pm",
+          "timestamp": "2026-12-04T16:56:45.270Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 83% freshness (Monitor Closely) — Minor wear observed; monitor closely."
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:30 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-1115"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 09:58 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 95% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "5 Dec, 01:02 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-1115 · ₹2320/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "4 Dec, 10:26 pm",
+          "timestamp": "2026-12-04T16:56:45.270Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 83% freshness (Monitor Closely) — Minor wear observed; monitor closely."
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:30 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-1115"
+        }
+      ],
+      "lastQualityCheck": {
+        "id": "CHK-405270",
+        "checkedAt": "2026-12-04T16:56:45.270Z",
+        "checkedBy": "Suresh Deshmukh",
+        "observedFreshness": 83,
+        "condition": "MONITOR",
+        "notes": "Minor wear observed; monitor closely.",
+        "chamberName": "Chamber Bay A1",
+        "chamberTemp": "11.2°C"
+      },
+      "qualityChecks": [
+        {
+          "id": "CHK-405270",
+          "checkedAt": "2026-12-04T16:56:45.270Z",
+          "checkedBy": "Suresh Deshmukh",
+          "observedFreshness": 83,
+          "condition": "MONITOR",
+          "notes": "Minor wear observed; monitor closely.",
+          "chamberName": "Chamber Bay A1",
+          "chamberTemp": "11.2°C"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2320,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-1115",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2320,
+        "grossSettlementValue": 34800,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T19:32:29.249Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:00:51.440Z"
+      }
+    },
+    {
+      "id": "POT-HUB-2026-0380",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade B",
+      "freshnessScore": 87,
+      "blemishPct": 1,
+      "shelfLifeDays": 117,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/POT-HUB-2026-0380.jpg",
+      "requestedAt": "2026-12-04T16:08:16.974Z",
+      "approvedAt": "2026-12-04T16:08:31.588Z",
+      "storedAt": "2026-12-04T16:08:33.081Z",
+      "dispatchedAt": "2026-12-04T16:29:11.200Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 09:38 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 87% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 09:38 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 09:38 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4457 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-4457"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 09:38 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 87% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 09:38 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 09:38 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4457 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-4457"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 1950,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-4457",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 1950,
+        "grossSettlementValue": 29250,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T16:29:11.200Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:52.991Z"
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0418",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 10,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 98,
+      "blemishPct": 1,
+      "shelfLifeDays": 21,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/TOM-HUB-2026-0418.jpg",
+      "requestedAt": "2026-12-04T14:11:58.607Z",
+      "approvedAt": "2026-12-04T14:13:03.769Z",
+      "storedAt": "2026-12-04T14:13:05.105Z",
+      "dispatchedAt": "2026-12-06T13:08:40.340Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1250,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 07:41 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 07:43 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 07:43 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:38 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-5096 · ₹2580/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "4 Dec, 10:26 pm",
+          "timestamp": "2026-12-04T16:56:49.063Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 87% freshness (Holding Firm) — Produce firm and stable inside cold chamber."
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 07:41 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 98% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 07:43 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 07:43 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "6 Dec, 06:38 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-5096 · ₹2580/qtl"
+        },
+        {
+          "title": "Cold Storage Quality Check",
+          "time": "4 Dec, 10:26 pm",
+          "timestamp": "2026-12-04T16:56:49.063Z",
+          "actor": "Suresh Deshmukh (APMC Manager)",
+          "completed": true,
+          "detail": "Observed 87% freshness (Holding Firm) — Produce firm and stable inside cold chamber."
+        }
+      ],
+      "lastQualityCheck": {
+        "id": "CHK-409063",
+        "checkedAt": "2026-12-04T16:56:49.063Z",
+        "checkedBy": "Suresh Deshmukh",
+        "observedFreshness": 87,
+        "condition": "GOOD",
+        "notes": "Produce firm and stable inside cold chamber.",
+        "chamberName": "Chamber Bay A1",
+        "chamberTemp": "11.2°C"
+      },
+      "qualityChecks": [
+        {
+          "id": "CHK-409063",
+          "checkedAt": "2026-12-04T16:56:49.063Z",
+          "checkedBy": "Suresh Deshmukh",
+          "observedFreshness": 87,
+          "condition": "GOOD",
+          "notes": "Produce firm and stable inside cold chamber.",
+          "chamberName": "Chamber Bay A1",
+          "chamberTemp": "11.2°C"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2580,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-5096",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2580,
+        "grossSettlementValue": 25800,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1,
+        "dispatchedAt": "2026-12-06T13:08:40.340Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "IN_TRANSIT",
+        "deliveredAt": null
+      }
+    },
+    {
+      "id": "POT-HUB-2026-0259",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 2,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade B",
+      "grade": "Grade B",
+      "freshnessScore": 78,
+      "blemishPct": 2.1,
+      "shelfLifeDays": 102,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/POT-HUB-2026-0259.jpg",
+      "requestedAt": "2026-12-04T13:09:51.134Z",
+      "approvedAt": "2026-12-04T13:15:08.497Z",
+      "storedAt": "2026-12-04T13:15:09.394Z",
+      "dispatchedAt": "2026-12-04T14:12:53.876Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 06:39 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 78% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 06:45 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 06:45 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 07:42 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-6497 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-6497"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 06:39 pm",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 78% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 06:45 pm",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 06:45 pm",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 07:42 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-6497 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-6497"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 1950,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-6497",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 1950,
+        "grossSettlementValue": 29250,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T14:12:53.876Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:53.966Z"
+      }
+    },
+    {
+      "id": "POT-HUB-2026-0879",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_1796364614927_7kfm7",
+      "farmerName": "karan",
+      "farmerEmail": "karan@agricahin.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade B",
+      "grade": "Grade B",
+      "freshnessScore": 78,
+      "blemishPct": 2.1,
+      "shelfLifeDays": 102,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/POT-HUB-2026-0879.jpg",
+      "requestedAt": "2026-12-04T06:10:41.203Z",
+      "approvedAt": "2026-12-04T06:11:26.233Z",
+      "storedAt": "2026-12-04T06:11:40.342Z",
+      "dispatchedAt": "2026-12-04T06:28:39.866Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 11:40 am",
+          "actor": "karan (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 78% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 11:58 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Hubballi APMC Yard (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-6284 · ₹1910/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Hubballi APMC Yard via KA-25-AB-4821 · Gate Pass DSP-HUB-6284"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 11:40 am",
+          "actor": "karan (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 78% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 11:58 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Hubballi APMC Yard (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-6284 · ₹1910/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Hubballi APMC Yard via KA-25-AB-4821 · Gate Pass DSP-HUB-6284"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Hubballi APMC Yard",
+      "finalPricePerQuintal": 1910,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-6284",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Hubballi APMC Yard",
+        "finalPricePerQuintal": 1910,
+        "grossSettlementValue": 28650,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T06:28:39.866Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:47.422Z"
+      }
+    },
+    {
+      "id": "POT-HUB-2026-0349",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 15,
+      "durationMonths": 3,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade B",
+      "grade": "Grade B",
+      "freshnessScore": 78,
+      "blemishPct": 2.1,
+      "shelfLifeDays": 102,
+      "status": "DISPATCHED",
+      "photoUrl": "/uploads/POT-HUB-2026-0349.jpg",
+      "requestedAt": "2026-12-04T06:09:34.902Z",
+      "approvedAt": "2026-12-04T06:11:33.014Z",
+      "storedAt": "2026-12-04T06:11:35.010Z",
+      "dispatchedAt": "2026-12-04T06:29:00.021Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 11:39 am",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 78% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 11:59 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-2786 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "4 Dec, 06:43 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-2786"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 11:39 am",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B grade, 78% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:41 am",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 11:59 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-2786 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "4 Dec, 06:43 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-2786"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 1950,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-2786",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 1950,
+        "grossSettlementValue": 29250,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T06:29:00.021Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-04T13:13:47.197Z"
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0549",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC Yard",
+      "quantityQuintals": 23,
+      "durationMonths": 1,
+      "chamberId": "Bay B3",
+      "chamber": "Chamber Bay B3",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.0°C",
+      "humidity": "87%",
+      "aiGrade": "Grade A",
+      "grade": "Grade B",
+      "freshnessScore": 89,
+      "blemishPct": 5,
+      "shelfLifeDays": 20,
+      "status": "DISPATCHED",
+      "photoUrl": "/images/crops/tomato.jpg",
+      "requestedAt": "2026-12-04T05:50:18.415Z",
+      "approvedAt": "2026-12-04T05:51:11.325Z",
+      "storedAt": "2026-12-04T05:51:24.131Z",
+      "dispatchedAt": "2026-12-04T09:54:22.992Z",
+      "inspectorNotes": "Skin firmness index verified. Uniform coloration, export standard.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 2875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 11:20 am",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 89% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:21 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:21 am",
+          "actor": "Chamber Bay B3",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay B3 maintained at 11.0°C, 87% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 03:24 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-8282 · ₹2098/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-8282"
+        }
+      ],
+      "timeline": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "4 Dec, 11:20 am",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A grade, 89% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "4 Dec, 11:21 am",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade B. Skin firmness index verified. Uniform coloration, export standard."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "4 Dec, 11:21 am",
+          "actor": "Chamber Bay B3",
+          "completed": true,
+          "detail": "Transferred to Chamber Bay B3 maintained at 11.0°C, 87% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 03:24 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-8282 · ₹2098/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-8282"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2098,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-8282",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2098,
+        "grossSettlementValue": 48254,
+        "releasedFromChamber": "Chamber Bay B3",
+        "releasedTons": 2.3,
+        "dispatchedAt": "2026-12-04T09:54:22.992Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:50.772Z"
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0041",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC",
+      "quantityQuintals": 15,
+      "durationMonths": 1,
+      "chamberId": "Bay A1",
+      "chamber": "Chamber Bay A1",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.2°C",
+      "humidity": "88%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 94,
+      "blemishPct": 1.8,
+      "shelfLifeDays": 14,
+      "status": "DISPATCHED",
+      "photoUrl": "/images/crops/tomato.jpg",
+      "requestedAt": "2026-11-18T09:30:00.000Z",
+      "approvedAt": "2026-11-18T14:15:00.000Z",
+      "storedAt": "2026-11-18T15:00:00.000Z",
+      "dispatchedAt": "2026-12-04T05:42:25.905Z",
+      "inspectorNotes": "Skin color index 94% crimson red, zero surface rot, export Grade A confirmed.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 1875,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "18 Nov, 09:30 AM",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A, 94% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "18 Nov, 02:15 PM",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed Grade A export quality."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "18 Nov, 03:00 PM",
+          "actor": "Chamber Bay A1",
+          "completed": true,
+          "detail": "Assigned to Chamber Bay A1 maintained at 11.2°C, 88% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 11:12 am",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Dharwad APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-1953 · ₹2200/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Dharwad APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-1953"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Dharwad APMC",
+      "finalPricePerQuintal": 2200,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-1953",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Dharwad APMC",
+        "finalPricePerQuintal": 2200,
+        "grossSettlementValue": 33000,
+        "releasedFromChamber": "Chamber Bay A1",
+        "releasedTons": 1.5,
+        "dispatchedAt": "2026-12-04T05:42:25.905Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:51.654Z"
+      }
+    },
+    {
+      "id": "ONI-DHW-2026-0042",
+      "cropName": "Onion",
+      "variety": "Bellary Red / Nashik Red",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Dharwad APMC",
+      "quantityQuintals": 32,
+      "durationMonths": 3,
+      "chamberId": "Bay A3",
+      "chamber": "Chamber Bay A3",
+      "optimalTemp": "0–2°C",
+      "currentTemp": "1.6°C",
+      "humidity": "68%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 91,
+      "blemishPct": 2.1,
+      "shelfLifeDays": 85,
+      "status": "DISPATCHED",
+      "photoUrl": "/images/crops/onion.jpg",
+      "requestedAt": "2026-11-16T11:00:00.000Z",
+      "approvedAt": "2026-11-16T16:45:00.000Z",
+      "storedAt": "2026-11-16T17:30:00.000Z",
+      "dispatchedAt": "2026-12-04T09:54:29.087Z",
+      "inspectorNotes": "Dry outer scales intact, firm bulbs, Grade A certification approved.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 4000,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "16 Nov, 11:00 AM",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A, 91% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "16 Nov, 04:45 PM",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Official Grade A certified for commercial cold preservation."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "16 Nov, 05:30 PM",
+          "actor": "Chamber Bay A3",
+          "completed": true,
+          "detail": "Stored in low-humidity Chamber Bay A3 at 1.6°C."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 03:24 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-8332 · ₹2700/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "4 Dec, 09:59 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-8332"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2700,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-8332",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2700,
+        "grossSettlementValue": 86400,
+        "releasedFromChamber": "Chamber Bay A3",
+        "releasedTons": 3.2,
+        "dispatchedAt": "2026-12-04T09:54:29.087Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-04T16:29:59.338Z"
+      }
+    },
+    {
+      "id": "POT-BLG-2026-0043",
+      "cropName": "Potato",
+      "variety": "Kufri Jyoti",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Belagavi APMC",
+      "quantityQuintals": 45,
+      "durationMonths": 4,
+      "chamberId": "Bay B2",
+      "chamber": "Chamber Bay B2",
+      "optimalTemp": "3–4°C",
+      "currentTemp": "3.6°C",
+      "humidity": "92%",
+      "aiGrade": "Grade B",
+      "grade": "Grade B",
+      "freshnessScore": 83,
+      "blemishPct": 6.4,
+      "shelfLifeDays": 110,
+      "status": "DISPATCHED",
+      "photoUrl": "/images/crops/potato.jpg",
+      "requestedAt": "2026-11-14T08:15:00.000Z",
+      "approvedAt": "2026-11-14T13:20:00.000Z",
+      "storedAt": "2026-11-14T14:00:00.000Z",
+      "dispatchedAt": "2026-12-04T09:54:32.200Z",
+      "inspectorNotes": "Minor superficial skin spotting (6.4%), solid tubers, suitable for processing.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 5625,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "14 Nov, 08:15 AM",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade B, 83% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "14 Nov, 01:20 PM",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Confirmed Grade B. Subsidized cold storage assigned."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "14 Nov, 02:00 PM",
+          "actor": "Chamber Bay B2",
+          "completed": true,
+          "detail": "Stored at 3.6°C with anti-sprouting humidity control."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "4 Dec, 03:24 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-2600 · ₹1950/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "6 Dec, 06:37 pm",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-2600"
+        }
+      ],
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 1950,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-2600",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 1950,
+        "grossSettlementValue": 87750,
+        "releasedFromChamber": "Chamber Bay B2",
+        "releasedTons": 4.5,
+        "dispatchedAt": "2026-12-04T09:54:32.200Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-12-06T13:07:59.041Z"
+      }
+    },
+    {
+      "id": "TOM-HUB-2026-0039",
+      "cropName": "Tomato",
+      "variety": "Hybrid Vaishali / Roma",
+      "farmerId": "usr_farmer_01",
+      "farmerName": "Ramesh Patil",
+      "farmerEmail": "ramesh@agrichain.in",
+      "mandi": "Hubballi APMC",
+      "quantityQuintals": 20,
+      "durationMonths": 1,
+      "chamberId": "Bay A2",
+      "chamber": "Chamber Bay A2",
+      "optimalTemp": "10–12°C",
+      "currentTemp": "11.0°C",
+      "humidity": "86%",
+      "aiGrade": "Grade A",
+      "grade": "Grade A",
+      "freshnessScore": 95,
+      "blemishPct": 1.4,
+      "shelfLifeDays": 19,
+      "status": "DISPATCHED",
+      "photoUrl": "/images/crops/tomato.jpg",
+      "requestedAt": "2026-11-12T08:00:00.000Z",
+      "approvedAt": "2026-11-12T11:30:00.000Z",
+      "storedAt": "2026-11-12T12:15:00.000Z",
+      "dispatchedAt": "2026-11-28T09:45:00.000Z",
+      "buyerName": "Bengaluru Fresh Retailers Ltd",
+      "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+      "finalPricePerQuintal": 2450,
+      "vehicleNumber": "KA-25-AB-4821",
+      "dispatchDetails": {
+        "dispatchId": "DSP-HUB-4821",
+        "vehicleNumber": "KA-25-AB-4821",
+        "buyerName": "Bengaluru Fresh Retailers Ltd",
+        "destinationMandi": "Bengaluru Yeshwanthpur APMC",
+        "finalPricePerQuintal": 2450,
+        "grossSettlementValue": 49000,
+        "releasedFromChamber": "Chamber Bay A2",
+        "releasedTons": 2,
+        "dispatchedAt": "2026-11-28T09:45:00.000Z",
+        "dispatchedBy": "Suresh Deshmukh",
+        "deliveryStatus": "DELIVERED",
+        "deliveredAt": "2026-11-28T17:20:00.000Z"
+      },
+      "inspectorNotes": "Export Grade A firm tomatoes, uniform crimson coloration verified prior to cold-chain loading.",
+      "inspectorName": "Suresh Deshmukh",
+      "monthlyRent": 2500,
+      "activityHistory": [
+        {
+          "step": 1,
+          "title": "Harvest Photo Scanned & Booked",
+          "time": "12 Nov, 08:00 AM",
+          "actor": "Ramesh Patil (Farmer)",
+          "completed": true,
+          "detail": "AI quality scan complete — Grade A, 95% freshness verified by APMC system."
+        },
+        {
+          "step": 2,
+          "title": "Storage Approved & Graded",
+          "time": "12 Nov, 11:30 AM",
+          "actor": "Suresh Deshmukh (APMC Inspector)",
+          "completed": true,
+          "detail": "Physical inspection confirmed official Grade A quality."
+        },
+        {
+          "step": 3,
+          "title": "Cold Chamber Stored",
+          "time": "12 Nov, 12:15 PM",
+          "actor": "Chamber Bay A2",
+          "completed": true,
+          "detail": "Stored in Chamber Bay A2 maintained at 11.0°C, 86% RH."
+        },
+        {
+          "step": 4,
+          "title": "Dispatched to Market",
+          "time": "28 Nov, 09:45 AM",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4821 · ₹2450/qtl"
+        },
+        {
+          "step": 5,
+          "title": "Delivered at Destination Mandi",
+          "time": "28 Nov, 05:20 PM",
+          "actor": "Suresh Deshmukh · KA-25-AB-4821",
+          "completed": true,
+          "detail": "Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-4821"
+        }
+      ]
+    }
+  ]
+}

@@ -149,6 +149,15 @@ try {
   const forgedMe = await req('/api/auth/me', { token: 'forged.invalid.token' });
   assert(forgedMe.status === 401, `Expected 401 on forged JWT, got ${forgedMe.status}`);
 
+  const authCfg = await req('/api/auth/config');
+  assert(authCfg.status === 200 && typeof authCfg.json?.clerkPublishableKey === 'string', 'GET /api/auth/config failed');
+
+  const clerkNoToken = await req('/api/auth/clerk', {
+    method: 'POST',
+    body: { role: 'farmer' },
+  });
+  assert(clerkNoToken.status === 400, `Expected 400 when POST /api/auth/clerk has no token, got ${clerkNoToken.status}`);
+
   for (const [method, ep, body] of [
     ['GET', '/api/analytics', undefined],
     ['GET', '/api/chambers', undefined],

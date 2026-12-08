@@ -86,6 +86,15 @@ export const api = {
     return data;
   },
 
+  async clerkLogin({ token, email, phone, name, avatar, role }) {
+    const data = await request('/api/auth/clerk', {
+      method: 'POST',
+      body: JSON.stringify({ token, email, phone, name, avatar, role })
+    });
+    setToken(data.token);
+    return data;
+  },
+
   async getMe() {
     return request('/api/auth/me');
   },

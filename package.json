@@ -4,10 +4,11 @@
   "version": "2.0.0",
   "type": "module",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.9.0"
   },
   "scripts": {
     "dev": "concurrently --kill-others-on-fail \"node server/index.js\" \"vite\"",
+    "start": "node server/index.js",
     "server": "node server/index.js",
     "client": "vite",
     "build": "vite build",
@@ -15,6 +16,8 @@
     "verify": "node scripts/test-api.mjs"
   },
   "dependencies": {
+    "@clerk/backend": "^3.36.2",
+    "@clerk/react": "^6.20.1",
     "@huggingface/transformers": "^4.3.2",
     "@tensorflow-models/coco-ssd": "^2.2.3",
     "@tensorflow-models/mobilenet": "^2.1.1",
