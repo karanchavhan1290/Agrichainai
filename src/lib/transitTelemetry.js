@@ -70,7 +70,7 @@ const CORRIDORS = [
 ];
 
 const CROP_REEFER_SETPOINTS = {
-  Tomato: { targetRange: '10–12°C', setpoint: 11.0, humidity: 86 },
+  Pomegranate: { targetRange: '5–7°C', setpoint: 6.0, humidity: 92 },
   Grapes: { targetRange: '0–2°C', setpoint: 1.0, humidity: 92 },
   Onion: { targetRange: '0–2°C', setpoint: 1.5, humidity: 68 },
 };
@@ -85,10 +85,10 @@ function hashSeed(input) {
 }
 
 export function getReeferSetpoint(cropName) {
-  const key = String(cropName || 'Tomato').trim().toLowerCase();
+  const key = String(cropName || 'Pomegranate').trim().toLowerCase();
   if (key.includes('grape')) return CROP_REEFER_SETPOINTS.Grapes;
   if (key.includes('onion')) return CROP_REEFER_SETPOINTS.Onion;
-  return CROP_REEFER_SETPOINTS.Tomato;
+  return CROP_REEFER_SETPOINTS.Pomegranate;
 }
 
 export function getCorridorInfo(destinationMandi) {

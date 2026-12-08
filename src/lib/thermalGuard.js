@@ -3,16 +3,16 @@
  */
 
 const CROP_THERMAL_RULES = {
-  Tomato: {
-    crop: 'Tomato',
-    zoneLabel: 'Tomato Zone',
-    targetLabel: '10–12°C · 85–90% RH',
-    minTemp: 9.5,
-    maxTemp: 12.5,
-    minHumidity: 80,
-    maxHumidity: 93,
-    humidityLabel: '85–90% RH',
-    totalColdDays: 21,
+  Pomegranate: {
+    crop: 'Pomegranate',
+    zoneLabel: 'Pomegranate Zone',
+    targetLabel: '5–7°C · 90–95% RH',
+    minTemp: 4.5,
+    maxTemp: 8.0,
+    minHumidity: 85,
+    maxHumidity: 98,
+    humidityLabel: '90–95% RH',
+    totalColdDays: 60,
     dotClass: 'bg-[#DC2626]',
   },
   Grapes: {
@@ -42,10 +42,10 @@ const CROP_THERMAL_RULES = {
 };
 
 export function getCropThermalRule(cropName) {
-  const key = String(cropName || 'Tomato').trim().toLowerCase();
+  const key = String(cropName || 'Pomegranate').trim().toLowerCase();
   if (key.includes('grape')) return CROP_THERMAL_RULES.Grapes;
   if (key.includes('onion')) return CROP_THERMAL_RULES.Onion;
-  return CROP_THERMAL_RULES.Tomato;
+  return CROP_THERMAL_RULES.Pomegranate;
 }
 
 export function evaluateChamberCompatibility(cropName, chamber) {
@@ -76,4 +76,3 @@ export function evaluateChamberCompatibility(cropName, chamber) {
     cropRule,
   };
 }
-

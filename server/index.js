@@ -112,7 +112,7 @@ function writeDb(data) {
   }
 }
 
-const ALLOWED_CROPS = ['Tomato', 'Onion', 'Grapes'];
+const ALLOWED_CROPS = ['Pomegranate', 'Onion', 'Grapes'];
 
 function normalizeTopCrop(rawName) {
   if (!rawName || typeof rawName !== 'string') return null;
@@ -122,6 +122,134 @@ function normalizeTopCrop(rawName) {
 
 function toTons(quintals) {
   return Number((Number(quintals || 0) / 10).toFixed(2));
+}
+
+function extractImageDimensions(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.byteLength < 24) return null;
+  // PNG IHDR (bytes 16..23)
+  if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) {
+    return {
+      width: buffer.readUInt32BE(16),
+      height: buffer.readUInt32BE(20),
+    };
+  }
+  // JPEG SOF0 / SOF1 / SOF2 markers
+  if (buffer[0] === 0xff && buffer[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buffer.byteLength) {
+      if (buffer[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = buffer[offset + 1];
+      if (marker === 0xd9 || marker === 0xda) break;
+      const segLen = buffer.readUInt16BE(offset + 2);
+      if (segLen < 2) break;
+      if (
+        (marker >= 0xc0 && marker <= 0xc3) ||
+        (marker >= 0xc5 && marker <= 0xc7) ||
+        (marker >= 0xc9 && marker <= 0xcb) ||
+        (marker >= 0xcd && marker <= 0xcf)
+      ) {
+        if (offset + 8 < buffer.byteLength) {
+          return {
+            height: buffer.readUInt16BE(offset + 5),
+            width: buffer.readUInt16BE(offset + 7),
+          };
+        }
+      }
+      offset += 2 + segLen;
+    }
+  }
+  return null;
+}
+
+function validateVisionAndImageBuffer(body = {}) {
+  const {
+    photoDataUrl,
+    cropType,
+    cropName,
+    expectedCrop,
+    detectedCrop,
+    accepted,
+    isSupportedCrop,
+    isValidCrop,
+    reason,
+    confidence,
+  } = body || {};
+
+  if (accepted === false || isSupportedCrop === false || isValidCrop === false) {
+    return {
+      ok: false,
+      error:
+        reason ||
+        'Unsupported image: Only Pomegranate, Grapes, and Onion photos are accepted. Please upload a clear photo of one of these three crops.',
+      detectedCrop: detectedCrop || null,
+      confidence: Number.isFinite(Number(confidence)) ? Number(confidence) : 0,
+    };
+  }
+
+  const targetCrop = normalizeTopCrop(expectedCrop || cropType || cropName);
+  const cleanDetected = normalizeTopCrop(detectedCrop);
+  if (detectedCrop !== undefined && detectedCrop !== null && detectedCrop !== '' && !cleanDetected) {
+    return {
+      ok: false,
+      error:
+        'Unsupported image: Only Pomegranate, Grapes, and Onion photos are accepted. Please upload a clear photo of one of these three crops.',
+      detectedCrop: null,
+      confidence: Number.isFinite(Number(confidence)) ? Number(confidence) : 0,
+    };
+  }
+  if (targetCrop && cleanDetected && targetCrop !== cleanDetected) {
+    return {
+      ok: false,
+      error: `Crop mismatch: Selected ${targetCrop}, but image was identified as ${cleanDetected}.`,
+      detectedCrop: cleanDetected,
+      confidence: Number.isFinite(Number(confidence)) ? Number(confidence) : 0,
+    };
+  }
+
+  if (!photoDataUrl || typeof photoDataUrl !== 'string') {
+    return {
+      ok: false,
+      error: 'A verified uploaded crop photo is required to book cold storage.',
+      detectedCrop: cleanDetected || null,
+    };
+  }
+  const imgMatch = photoDataUrl.match(/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i);
+  if (!imgMatch) {
+    return {
+      ok: false,
+      error: 'A verified uploaded crop photo is required to book cold storage.',
+      detectedCrop: cleanDetected || null,
+    };
+  }
+  const decodedBuffer = Buffer.from(imgMatch[2], 'base64');
+  if (decodedBuffer.byteLength < 5120 || decodedBuffer.byteLength > 8 * 1024 * 1024) {
+    return {
+      ok: false,
+      error: 'Uploaded crop photo must be between 5 KB and 8 MB.',
+      detectedCrop: cleanDetected || null,
+    };
+  }
+  if (!detectValidImageExt(decodedBuffer)) {
+    return {
+      ok: false,
+      error: 'Uploaded file signature does not match a valid JPEG, PNG, or WebP image.',
+      detectedCrop: cleanDetected || null,
+    };
+  }
+  const dims = extractImageDimensions(decodedBuffer);
+  if (dims && (dims.width < 64 || dims.height < 64)) {
+    return {
+      ok: false,
+      error:
+        'Unsupported image: Image resolution is smaller than 64×64px. Only Pomegranate, Grapes, and Onion photos are accepted.',
+      detectedCrop: null,
+    };
+  }
+
+  return { ok: true, decodedBuffer, detectedCrop: cleanDetected || targetCrop || null };
 }
 
 function detectValidImageExt(buffer) {
@@ -179,7 +307,7 @@ function saveBase64PhotoToFile(batchId, dataUrl) {
       'Dispatched': 'DISPATCHED',
     };
     const cropFallback = {
-      Tomato: '/images/crops/tomato.jpg',
+      Pomegranate: '/images/crops/pomegranate.jpg',
       Onion: '/images/crops/onion.jpg',
       Grapes: '/images/crops/grapes.jpg',
     };
@@ -201,7 +329,7 @@ function saveBase64PhotoToFile(batchId, dataUrl) {
         const saved = saveBase64PhotoToFile(b.id, b.photoUrl);
         if (saved) { b.photoUrl = saved; changed = true; }
       } else if (b.photoUrl && b.photoUrl.startsWith('blob:')) {
-        b.photoUrl = cropFallback[b.cropName] || cropFallback.Tomato;
+        b.photoUrl = cropFallback[b.cropName] || cropFallback.Pomegranate;
         changed = true;
       }
       if (!b.activityHistory && b.timeline) {
@@ -740,6 +868,26 @@ const publicTraceHandler = (req, res) => {
 app.get('/api/batches/:batchId', publicTraceHandler);
 app.get('/api/trace/:batchId', publicTraceHandler);
 
+// Strict crop image pre-check / vision validation endpoint
+app.post('/api/vision/analyze', (req, res) => {
+  const check = validateVisionAndImageBuffer(req.body || {});
+  if (!check.ok) {
+    return res.status(400).json({
+      accepted: false,
+      isSupportedCrop: false,
+      detectedCrop: check.detectedCrop || null,
+      confidence: check.confidence || 0,
+      reason: check.error,
+    });
+  }
+  return res.json({
+    accepted: true,
+    isSupportedCrop: true,
+    detectedCrop: check.detectedCrop,
+    reason: 'Verified crop photograph.',
+  });
+});
+
 // Farmer creates a new harvest scan & cold booking request
 app.post('/api/batches', requireAuth, requireRole('farmer'), (req, res) => {
   try {
@@ -750,9 +898,9 @@ app.post('/api/batches', requireAuth, requireRole('farmer'), (req, res) => {
       aiGrade = 'Grade A',
       freshnessScore = 90,
       blemishPct = 2.0,
-      optimalTemp = '10–12°C',
-      humidity = '85–90%',
-      shelfLifeDays = 21,
+      optimalTemp = '5–7°C',
+      humidity = '90–95%',
+      shelfLifeDays = 60,
       photoDataUrl,
       quantityQuintals,
       durationMonths,
@@ -762,7 +910,9 @@ app.post('/api/batches', requireAuth, requireRole('farmer'), (req, res) => {
 
     const normalizedCrop = normalizeTopCrop(cropType || cropName);
     if (!normalizedCrop) {
-      return res.status(400).json({ error: 'Only Tomato, Onion, and Grapes batches are supported.' });
+      return res.status(400).json({
+        error: 'Unsupported image: Only Pomegranate, Grapes, and Onion photos are accepted.',
+      });
     }
 
     // Validate AI scan metadata ranges & grade enum
@@ -782,20 +932,10 @@ app.post('/api/batches', requireAuth, requireRole('farmer'), (req, res) => {
       return res.status(400).json({ error: 'shelfLifeDays must be between 1 and 365.' });
     }
 
-    // Require a valid base64 crop photo with real JPEG/PNG/WebP magic bytes (5 KB – 8 MB)
-    if (!photoDataUrl || typeof photoDataUrl !== 'string') {
-      return res.status(400).json({ error: 'A verified uploaded crop photo is required to book cold storage.' });
-    }
-    const imgMatch = photoDataUrl.match(/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i);
-    if (!imgMatch) {
-      return res.status(400).json({ error: 'A verified uploaded crop photo is required to book cold storage.' });
-    }
-    const decodedBuffer = Buffer.from(imgMatch[2], 'base64');
-    if (decodedBuffer.byteLength < 5120 || decodedBuffer.byteLength > 8 * 1024 * 1024) {
-      return res.status(400).json({ error: 'Uploaded crop photo must be between 5 KB and 8 MB.' });
-    }
-    if (!detectValidImageExt(decodedBuffer)) {
-      return res.status(400).json({ error: 'Uploaded file signature does not match a valid JPEG, PNG, or WebP image.' });
+    // Require valid crop photo (5 KB – 8 MB, JPEG/PNG/WebP magic bytes, >=64px) & no rejection/mismatch
+    const imageCheck = validateVisionAndImageBuffer(req.body || {});
+    if (!imageCheck.ok) {
+      return res.status(400).json({ error: imageCheck.error });
     }
 
     // Validate numeric boundaries (1–200 quintals, 1–12 months)
@@ -842,7 +982,7 @@ app.post('/api/batches', requireAuth, requireRole('farmer'), (req, res) => {
       return res.status(429).json({ error: 'Maximum limit of 10 active cold storage bookings reached.' });
     }
 
-    const cropCodes = { Tomato: 'TOM', Onion: 'ONI', Grapes: 'GRP' };
+    const cropCodes = { Pomegranate: 'POM', Onion: 'ONI', Grapes: 'GRP' };
     const cropCode = cropCodes[normalizedCrop] || normalizedCrop.substring(0, 3).toUpperCase();
     const existingIds = new Set((db.batches || []).map((b) => b.id));
     let batchId = '';
@@ -1061,12 +1201,12 @@ app.patch('/api/batches/:batchId/assign-chamber', requireAuth, requireRole('mana
 });
 
 function computeBatchDispatchSnapshot(batch, chamber, dispatchedAtIso) {
-  const cropKey = String(batch?.cropName || batch?.cropType || 'Tomato').trim().toLowerCase();
+  const cropKey = String(batch?.cropName || batch?.cropType || 'Pomegranate').trim().toLowerCase();
   const rates = cropKey.includes('grape')
     ? { crop: 'Grapes', cold: 1.1, wrong: 4.0, minTemp: -0.5, maxTemp: 2.5, minHum: 85, maxHum: 98 }
     : cropKey.includes('onion')
     ? { crop: 'Onion', cold: 0.4, wrong: 1.8, minTemp: -0.5, maxTemp: 2.5, minHum: 60, maxHum: 75 }
-    : { crop: 'Tomato', cold: 1.8, wrong: 4.5, minTemp: 9.5, maxTemp: 12.5, minHum: 80, maxHum: 93 };
+    : { crop: 'Pomegranate', cold: 0.7, wrong: 2.5, minTemp: 4.5, maxTemp: 8.0, minHum: 85, maxHum: 98 };
 
   const storedRaw = batch?.storedAt || batch?.approvedAt || batch?.createdAt;
   const nowMs = new Date(dispatchedAtIso).getTime();

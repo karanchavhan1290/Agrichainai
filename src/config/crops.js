@@ -1,20 +1,20 @@
 /**
- * Canonical Single Source of Truth for Supported APMC Crops (Tomato, Onion, Grapes)
+ * Canonical Single Source of Truth for Supported APMC Crops (Pomegranate, Onion, Grapes)
  */
 
 export const SUPPORTED_CROPS = [
   {
-    name: 'Tomato',
-    code: 'TOM',
-    variety: 'Hybrid Vaishali / Roma',
-    image: '/images/crops/tomato.jpg',
-    optimalTemp: '10–12°C',
-    tempTargetC: 11,
-    humidity: '85–90%',
-    ambientShelfDays: 4,
-    coldShelfDays: 21,
-    baseRatePerQuintal: 2200,
-    rateRange: [1800, 2800],
+    name: 'Pomegranate',
+    code: 'POM',
+    variety: 'Bhagwa / Ganesh',
+    image: '/images/crops/pomegranate.jpg',
+    optimalTemp: '5–7°C',
+    tempTargetC: 6.0,
+    humidity: '90–95%',
+    ambientShelfDays: 10,
+    coldShelfDays: 60,
+    baseRatePerQuintal: 8200,
+    rateRange: [7000, 9800],
   },
   {
     name: 'Onion',
@@ -56,14 +56,14 @@ export function getCropConfig(cropName) {
 }
 
 export const CROP_APMC_PRICE_SERIES = {
-  Tomato: [
-    { day: '16 Nov', Hubballi: 2100, Dharwad: 2080, Belagavi: 2050, 'Bengaluru Yeshwanthpur': 2350 },
-    { day: '17 Nov', Hubballi: 2150, Dharwad: 2120, Belagavi: 2080, 'Bengaluru Yeshwanthpur': 2380 },
-    { day: '18 Nov', Hubballi: 2200, Dharwad: 2170, Belagavi: 2120, 'Bengaluru Yeshwanthpur': 2420 },
-    { day: '19 Nov', Hubballi: 2280, Dharwad: 2230, Belagavi: 2160, 'Bengaluru Yeshwanthpur': 2450 },
-    { day: '20 Nov', Hubballi: 2350, Dharwad: 2310, Belagavi: 2210, 'Bengaluru Yeshwanthpur': 2490 },
-    { day: '21 Nov', Hubballi: 2410, Dharwad: 2360, Belagavi: 2260, 'Bengaluru Yeshwanthpur': 2540 },
-    { day: 'Today', Hubballi: 2450, Dharwad: 2400, Belagavi: 2300, 'Bengaluru Yeshwanthpur': 2580 },
+  Pomegranate: [
+    { day: '16 Nov', Hubballi: 7600, Dharwad: 7500, Belagavi: 7700, 'Bengaluru Yeshwanthpur': 8100 },
+    { day: '17 Nov', Hubballi: 7750, Dharwad: 7650, Belagavi: 7850, 'Bengaluru Yeshwanthpur': 8250 },
+    { day: '18 Nov', Hubballi: 7900, Dharwad: 7800, Belagavi: 8000, 'Bengaluru Yeshwanthpur': 8450 },
+    { day: '19 Nov', Hubballi: 8050, Dharwad: 7950, Belagavi: 8180, 'Bengaluru Yeshwanthpur': 8650 },
+    { day: '20 Nov', Hubballi: 8200, Dharwad: 8080, Belagavi: 8320, 'Bengaluru Yeshwanthpur': 8820 },
+    { day: '21 Nov', Hubballi: 8320, Dharwad: 8180, Belagavi: 8450, 'Bengaluru Yeshwanthpur': 8980 },
+    { day: 'Today', Hubballi: 8400, Dharwad: 8250, Belagavi: 8550, 'Bengaluru Yeshwanthpur': 9100 },
   ],
   Onion: [
     { day: '16 Nov', Hubballi: 2500, Dharwad: 2540, Belagavi: 2480, 'Bengaluru Yeshwanthpur': 2700 },
@@ -84,4 +84,3 @@ export const CROP_APMC_PRICE_SERIES = {
     { day: 'Today', Hubballi: 6800, Dharwad: 6900, Belagavi: 7080, 'Bengaluru Yeshwanthpur': 7400 },
   ],
 };
-

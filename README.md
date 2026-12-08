@@ -1,6 +1,6 @@
 # AgriChain — Agricultural Storage & Transportation Monitoring System
 
-Real-time Cold-Storage & Farm-to-Market Transit Monitoring platform for Karnataka APMC produce (**Tomato**, **Onion**, **Grapes**).
+Real-time Cold-Storage & Farm-to-Market Transit Monitoring platform for Karnataka APMC produce (**Pomegranate**, **Onion**, **Grapes**).
 
 ---
 
@@ -35,7 +35,7 @@ npm run dev
 | **Farmer** | `ramesh@agrichain.in` | Ramesh Patil (`Hubballi APMC Yard`) | AI Harvest Scanner (CLIP vision + pixel grading & strict crop validation), Cold Storage Estimator & Booking, My Lots & Notifications, 7-day APMC market intelligence |
 | **Manager** | `suresh@apmc.in` | Suresh Deshmukh (`WH-HUB-01`) | Incoming & Grading, Cold Chambers (24h Sensor Telemetry & Smart Thermal Guard), Quality Monitor (`Log Check` & automatic time-based decay), Dispatch & Transit (`Confirm Arrival` + live highway GPS speed & ETA), Analytics & Reports |
 
-- **Public Batch Trace (Unauthenticated):** Visit `/trace/TOM-HUB-2026-0041` or use the batch lookup box on `/login`.
+- **Public Batch Trace (Unauthenticated):** Visit `/trace/POM-HUB-2026-0041` or use the batch lookup box on `/login`.
 
 ---
 

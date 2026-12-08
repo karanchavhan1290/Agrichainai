@@ -1,11 +1,11 @@
 import { evaluateChamberCompatibility } from './thermalGuard.js';
 
 const CROP_DECAY_RATES = {
-  Tomato: {
-    coldDrop: 1.8,
-    ambientDrop: 14.0,
-    wrongZoneDrop: 4.5,
-    maxColdDays: 21,
+  Pomegranate: {
+    coldDrop: 0.7,
+    ambientDrop: 6.5,
+    wrongZoneDrop: 2.5,
+    maxColdDays: 60,
   },
   Grapes: {
     coldDrop: 1.1,
@@ -22,10 +22,10 @@ const CROP_DECAY_RATES = {
 };
 
 function resolveDecayRule(cropName) {
-  const key = String(cropName || 'Tomato').trim().toLowerCase();
+  const key = String(cropName || 'Pomegranate').trim().toLowerCase();
   if (key.includes('grape')) return { crop: 'Grapes', ...CROP_DECAY_RATES.Grapes };
   if (key.includes('onion')) return { crop: 'Onion', ...CROP_DECAY_RATES.Onion };
-  return { crop: 'Tomato', ...CROP_DECAY_RATES.Tomato };
+  return { crop: 'Pomegranate', ...CROP_DECAY_RATES.Pomegranate };
 }
 
 function getConditionMeta(freshness) {
@@ -93,7 +93,7 @@ export function getLiveChamberTelemetry(chamber, effectiveDate = new Date()) {
 }
 
 export function getBatchQualityStatus(batch, chamber = null, previewOffsetDays = 0, referenceNowMs = null) {
-  const rawCrop = batch?.cropName || batch?.cropType || 'Tomato';
+  const rawCrop = batch?.cropName || batch?.cropType || 'Pomegranate';
   const rule = resolveDecayRule(rawCrop);
   const offsetDays = Math.max(0, Number(previewOffsetDays) || 0);
   const nowMs = Number.isFinite(Number(referenceNowMs)) ? Number(referenceNowMs) : Date.now();

@@ -457,7 +457,7 @@ export default function LoginPage() {
               type="text"
               value={searchBatchId}
               onChange={(e) => setSearchBatchId(e.target.value)}
-              placeholder="Enter Batch ID (e.g. TOM-HUB-2026-0041)"
+              placeholder="Enter Batch ID (e.g. POM-HUB-2026-0041)"
               className="flex-1 min-w-0 h-11 rounded-lg border border-[#D5D9D6] bg-[#F7F8F5] px-3 text-sm font-mono-nums text-[#11140F] placeholder:font-sans placeholder:text-[#8E9490] focus:bg-white focus:border-[#0B5D2A] focus:outline-none"
             />
             <button
@@ -529,7 +529,7 @@ export default function LoginPage() {
             <div className="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-4 text-[13px] text-stone-200 font-mono-nums">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-sm bg-[#DC2626]" />
-                <span>Tomato 10–12°C</span>
+                <span>Pomegranate 5–7°C</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-sm bg-[#16A34A]" />

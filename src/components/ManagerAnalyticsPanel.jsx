@@ -27,7 +27,7 @@ import { api } from '../lib/api.js';
 import { useAgriStore, getStatusLabel } from '../context/AgriStoreContext.jsx';
 import { getCropImage, handleImageFallback } from '../lib/cropImages.js';
 
-const CROP_FILTERS = ['All', 'Tomato', 'Onion', 'Grapes'];
+const CROP_FILTERS = ['All', 'Pomegranate', 'Onion', 'Grapes'];
 
 const STATUS_FILTERS = [
   { id: 'ALL', label: 'All' },
@@ -73,7 +73,7 @@ function getZoneKey(chamber) {
   const targetNum = parseFloat(chamber?.targetTemp ?? chamber?.temp ?? '4');
   const humNum = parseFloat(chamber?.humidity ?? chamber?.currentHumidity ?? '70');
   const zoneText = String(chamber?.zone || '').toLowerCase();
-  if (targetNum >= 8) return 'Tomato';
+  if (zoneText.includes('pomegranate') || targetNum >= 4) return 'Pomegranate';
   if (zoneText.includes('grape') || (Number.isFinite(humNum) && humNum >= 80)) return 'Grapes';
   return 'Onion';
 }
@@ -204,7 +204,7 @@ export default function ManagerAnalyticsPanel() {
   }, [cropScopedBatches, cropScopedChambers]);
 
   const commodityTonnageData = useMemo(() => {
-    const crops = ['Tomato', 'Onion', 'Grapes'];
+    const crops = ['Pomegranate', 'Onion', 'Grapes'];
     return crops.map((cropName) => {
       const matching = batches.filter(
         (b) => (b.cropName || '').toLowerCase() === cropName.toLowerCase()
@@ -248,7 +248,7 @@ export default function ManagerAnalyticsPanel() {
       );
     }
 
-    const baseRate = cropFilter === 'Onion' ? 2500 : cropFilter === 'Grapes' ? 6800 : 2150;
+    const baseRate = cropFilter === 'Onion' ? 2500 : cropFilter === 'Grapes' ? 6800 : 8200;
     const baseVol = Math.max(2.0, Number((handledTons * 0.55).toFixed(1)));
     const todayVol = handledTons > 0 ? handledTons : Number((baseVol * 1.15).toFixed(1));
     const dayPoints = [
@@ -288,7 +288,7 @@ export default function ManagerAnalyticsPanel() {
         : 0;
 
     const mix = [
-      { key: 'Tomato', label: 'Tomato', dot: 'bg-[#DC2626]' },
+      { key: 'Pomegranate', label: 'Pomegranate', dot: 'bg-[#DC2626]' },
       { key: 'Onion', label: 'Onion', dot: 'bg-[#7C3AED]' },
       { key: 'Grapes', label: 'Grapes', dot: 'bg-[#16A34A]' },
     ].map((item) => {
@@ -337,7 +337,7 @@ export default function ManagerAnalyticsPanel() {
 
   const coldZones = useMemo(() => {
     const zones = [
-      { key: 'Tomato', label: 'Tomato Zone (10–12°C)', dot: 'bg-[#DC2626]', bar: 'bg-[#DC2626]' },
+      { key: 'Pomegranate', label: 'Pomegranate Zone (5–7°C)', dot: 'bg-[#DC2626]', bar: 'bg-[#DC2626]' },
       { key: 'Grapes', label: 'Grapes Zone (0–2°C · 90–95%)', dot: 'bg-[#16A34A]', bar: 'bg-[#16A34A]' },
       { key: 'Onion', label: 'Onion Zone (0–2°C)', dot: 'bg-[#7C3AED]', bar: 'bg-[#7C3AED]' },
     ];
@@ -459,7 +459,7 @@ export default function ManagerAnalyticsPanel() {
             Analytics &amp; Reports
           </h1>
           <p className="text-sm text-[#5A5E64] mt-0.5">
-            Live cold-chain capacity, state subsidies, and Tomato, Onion &amp; Grapes
+            Live cold-chain capacity, state subsidies, and Pomegranate, Onion &amp; Grapes
             settlements.
           </p>
         </div>

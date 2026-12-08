@@ -1,5 +1,5 @@
 /**
- * Authentic Local Agricultural Harvest & Facility Photography (Tomato, Onion, Grapes)
+ * Authentic Local Agricultural Harvest & Facility Photography (Pomegranate, Onion, Grapes)
  * Derived from canonical src/config/crops.js with fallback to /images/grains-warehouse-bg.jpg
  */
 import { SUPPORTED_CROPS, getCropConfig } from '../config/crops.js';
@@ -20,7 +20,7 @@ export const FACILITY_IMAGES = {
   mandiAuction: APMC_MANDI_BG,
 };
 
-export const TOMATO_SCAN_IMAGE = CROP_IMAGES.Tomato;
+export const POMEGRANATE_SCAN_IMAGE = CROP_IMAGES.Pomegranate;
 
 export function getCropImage(cropName) {
   return getCropConfig(cropName).image;

@@ -28,13 +28,13 @@ function getCropZone(chamber) {
   const targetNum = parseFloat(chamber?.targetTemp ?? chamber?.temp ?? '4');
   const humNum = parseFloat(chamber?.humidity ?? chamber?.currentHumidity ?? '70');
   const zoneText = String(chamber?.zone || '').toLowerCase();
-  if (targetNum >= 8) {
+  if (zoneText.includes('pomegranate') || targetNum >= 4) {
     return {
-      id: 'Tomato',
-      label: 'Tomato Zone',
-      range: '10–12°C · 85–90% RH',
+      id: 'Pomegranate',
+      label: 'Pomegranate Zone',
+      range: '5–7°C · 90–95% RH',
       dotClass: 'bg-[#DC2626]',
-      image: getCropImage('Tomato'),
+      image: getCropImage('Pomegranate'),
     };
   }
   if (zoneText.includes('grape') || (Number.isFinite(humNum) && humNum >= 80)) {
@@ -237,7 +237,7 @@ export default function ChamberStatusGrid({
 
   const filterOptions = [
     { id: 'ALL', label: 'All Bays' },
-    { id: 'Tomato', label: 'Tomato 10–12°C', dot: 'bg-[#DC2626]' },
+    { id: 'Pomegranate', label: 'Pomegranate 5–7°C', dot: 'bg-[#DC2626]' },
     { id: 'Grapes', label: 'Grapes 0–2°C · 90–95%', dot: 'bg-[#16A34A]' },
     { id: 'Onion', label: 'Onion 0–2°C · 65–70%', dot: 'bg-[#7C3AED]' },
     { id: 'OCCUPIED', label: 'Active Only' },

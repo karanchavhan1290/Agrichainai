@@ -230,7 +230,7 @@ export default function Layout({
 
         <footer className="relative z-10 border-t border-white/10 glass-dark px-6 py-3 text-xs text-[#B8C7BC] flex flex-wrap items-center justify-between gap-2">
           <span>Real-time Agricultural Product Storage and Transportation Monitoring System</span>
-          <span>Hubballi–Dharwad APMC · Tomato, Onion &amp; Grapes</span>
+          <span>Hubballi–Dharwad APMC · Pomegranate, Onion &amp; Grapes</span>
         </footer>
       </div>
     );
@@ -325,7 +325,7 @@ export default function Layout({
         {/* Dark Frosted Footer */}
         <footer className="relative z-10 border-t border-white/10 glass-dark px-6 py-3 text-xs text-[#B8C7BC] flex flex-wrap items-center justify-between gap-2">
           <span>Real-time Agricultural Product Storage and Transportation Monitoring System</span>
-          <span>Hubballi–Dharwad APMC · Tomato, Onion &amp; Grapes</span>
+          <span>Hubballi–Dharwad APMC · Pomegranate, Onion &amp; Grapes</span>
         </footer>
       </div>
     </div>

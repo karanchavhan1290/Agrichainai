@@ -161,32 +161,61 @@ try {
   for (const [method, ep, body] of [
     ['GET', '/api/analytics', undefined],
     ['GET', '/api/chambers', undefined],
-    ['PATCH', '/api/batches/TOM-HUB-2026-0041/approve', { grade: 'Grade A' }],
-    ['PATCH', '/api/batches/TOM-HUB-2026-0041/assign-chamber', { chamberId: 'Bay B1' }],
-    ['PATCH', '/api/batches/TOM-HUB-2026-0041/dispatch', { buyerName: 'X', destinationMandi: 'Y', finalPricePerQuintal: 2000, vehicleNumber: 'KA-25-AA-1111' }],
-    ['PATCH', '/api/batches/TOM-HUB-2026-0041/deliver', {}],
-    ['POST', '/api/batches/TOM-HUB-2026-0041/quality-check', { observedFreshness: 85, condition: 'GOOD' }],
+    ['PATCH', '/api/batches/POM-HUB-2026-0041/approve', { grade: 'Grade A' }],
+    ['PATCH', '/api/batches/POM-HUB-2026-0041/assign-chamber', { chamberId: 'Bay B1' }],
+    ['PATCH', '/api/batches/POM-HUB-2026-0041/dispatch', { buyerName: 'X', destinationMandi: 'Y', finalPricePerQuintal: 2000, vehicleNumber: 'KA-25-AA-1111' }],
+    ['PATCH', '/api/batches/POM-HUB-2026-0041/deliver', {}],
+    ['POST', '/api/batches/POM-HUB-2026-0041/quality-check', { observedFreshness: 85, condition: 'GOOD' }],
   ]) {
     const r = await req(ep, { method, token: fTok, body });
     assert(r.status === 403, `Expected 403 farmer RBAC on ${method} ${ep}, got ${r.status}`);
   }
 
-  // 3. Crop validation (reject Orange, Potato, Mango) & image magic-bytes check
+  // 3. Crop validation (only Pomegranate, Onion, Grapes allowed; reject Tomato/Orange/Potato/Mango & bad/rejected/mismatched images)
   const validPhotoBuf = fs.readFileSync(path.join(ROOT_DIR, 'public', 'images', 'crops', 'grapes.jpg'));
   const validPhoto = `data:image/jpeg;base64,${validPhotoBuf.toString('base64')}`;
+  const validPomBuf = fs.readFileSync(path.join(ROOT_DIR, 'public', 'images', 'crops', 'pomegranate.jpg'));
+  const validPomPhoto = `data:image/jpeg;base64,${validPomBuf.toString('base64')}`;
   const disguisedHtml = `data:image/jpeg;base64,${Buffer.from('<html><script>alert(1)</script></html>'.repeat(200)).toString('base64')}`;
 
   for (const badBody of [
+    { cropType: 'Tomato', quantityQuintals: 10, durationMonths: 1, photoDataUrl: validPomPhoto },
     { cropType: 'Orange', quantityQuintals: 10, durationMonths: 1, photoDataUrl: validPhoto },
     { cropType: 'Potato', quantityQuintals: 10, durationMonths: 1, photoDataUrl: validPhoto },
     { cropType: 'Mango', quantityQuintals: 10, durationMonths: 1, photoDataUrl: validPhoto },
-    { cropType: 'Tomato', quantityQuintals: -5, durationMonths: 1, photoDataUrl: validPhoto },
-    { cropType: 'Tomato', quantityQuintals: 10, durationMonths: 1, freshnessScore: 999, photoDataUrl: validPhoto },
-    { cropType: 'Tomato', quantityQuintals: 10, durationMonths: 1, photoDataUrl: disguisedHtml },
+    { cropType: 'Pomegranate', quantityQuintals: -5, durationMonths: 1, photoDataUrl: validPomPhoto },
+    { cropType: 'Pomegranate', quantityQuintals: 10, durationMonths: 1, freshnessScore: 999, photoDataUrl: validPomPhoto },
+    { cropType: 'Pomegranate', quantityQuintals: 10, durationMonths: 1, photoDataUrl: disguisedHtml },
+    { cropType: 'Pomegranate', quantityQuintals: 10, durationMonths: 1, accepted: false, isSupportedCrop: false, photoDataUrl: validPomPhoto },
+    { cropType: 'Grapes', quantityQuintals: 10, durationMonths: 1, detectedCrop: 'Pomegranate', photoDataUrl: validPomPhoto },
   ]) {
     const r = await req('/api/batches', { method: 'POST', token: fTok, body: badBody });
     assert(r.status === 400, `Expected 400 invalid batch (${badBody.cropType}), got ${r.status}`);
   }
+
+  // Vision endpoint rejects disguised/unsupported/mismatched images with 400 and accepts valid crop photos
+  const badVision = await req('/api/vision/analyze', {
+    method: 'POST',
+    body: { cropType: 'Pomegranate', photoDataUrl: disguisedHtml },
+  });
+  assert(badVision.status === 400 && badVision.json?.accepted === false, `Expected 400 on invalid vision upload, got ${badVision.status}`);
+
+  const rejectedVision = await req('/api/vision/analyze', {
+    method: 'POST',
+    body: {
+      accepted: false,
+      isSupportedCrop: false,
+      reason: 'Unsupported image: Only Pomegranate, Grapes, and Onion photos are accepted.',
+      photoDataUrl: validPomPhoto,
+    },
+  });
+  assert(rejectedVision.status === 400 && rejectedVision.json?.isSupportedCrop === false, `Expected 400 on rejected vision flag, got ${rejectedVision.status}`);
+
+  const okVision = await req('/api/vision/analyze', {
+    method: 'POST',
+    body: { cropType: 'Pomegranate', detectedCrop: 'Pomegranate', photoDataUrl: validPomPhoto },
+  });
+  assert(okVision.status === 200 && okVision.json?.accepted === true, `Expected 200 on valid vision check, got ${okVision.status}`);
 
   // 4. Farmer creates Grapes batch -> IDOR guard -> Manager grades & assigns Bay B1 -> Overfill check
   const lot1 = await req('/api/batches', {

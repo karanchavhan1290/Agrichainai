@@ -29,7 +29,7 @@ const QUICK_PRESETS = [
 const LOT_FILTERS = [
   { id: 'ALL', label: 'All Lots' },
   { id: 'DUE', label: 'Due for Check' },
-  { id: 'Tomato', label: 'Tomato' },
+  { id: 'Pomegranate', label: 'Pomegranate' },
   { id: 'Onion', label: 'Onion' },
   { id: 'Grapes', label: 'Grapes' },
 ];
@@ -56,10 +56,10 @@ const CONDITIONS = [
 ];
 
 const CROP_PRESET_NOTES = {
-  Tomato: [
-    'Firm skin, no bruising',
-    'Ripening fast — plan sale',
-    'Soft spots detected — dispatch now',
+  Pomegranate: [
+    'Glossy ruby rind, firm crown, zero cracking',
+    'Minor rind dehydration observed — plan sale',
+    'Surface bruising or scald detected — dispatch now',
   ],
   Grapes: [
     'Crisp berries, intact green stems, zero shattering or mold',
@@ -77,11 +77,11 @@ function getCropPresetNotes(cropName) {
   const key = String(cropName || '').trim().toLowerCase();
   if (key.includes('grape')) return CROP_PRESET_NOTES.Grapes;
   if (key.includes('onion')) return CROP_PRESET_NOTES.Onion;
-  return CROP_PRESET_NOTES.Tomato;
+  return CROP_PRESET_NOTES.Pomegranate;
 }
 
 function generateQualityAiInsight(batch, chamber, qualityStatus, observedFreshness) {
-  const cropType = qualityStatus?.cropName || batch?.cropName || batch?.cropType || 'Tomato';
+  const cropType = qualityStatus?.cropName || batch?.cropName || batch?.cropType || 'Pomegranate';
   const bayName = chamber?.name || chamber?.id || batch?.chamber || batch?.chamberId || 'assigned bay';
   const tempStr =
     chamber?.temp !== undefined && chamber?.temp !== null && String(chamber.temp).trim() !== ''

@@ -52,28 +52,28 @@ export function ensureSeededDatabase(targetFile = path.join(dbDir, 'db.json')) {
   return seeded;
 }
 
-// 2. Initial Chambers aligned strictly with Tomato (10–12°C), Onion (0–2°C dry), and Grapes (0–2°C high-RH) zones
+// 2. Initial Chambers aligned strictly with Pomegranate (5–7°C), Onion (0–2°C dry), and Grapes (0–2°C high-RH) zones
 const chambers = [
-  { id: 'Bay A1', name: 'Chamber Bay A1', zone: 'Tomato Zone', temp: '11.2°C', targetTemp: '11°C', humidity: '88%', capacityTon: 30, usedTon: 1.5, crop: 'Tomato', status: 'Optimal' },
-  { id: 'Bay A2', name: 'Chamber Bay A2', zone: 'Tomato Zone', temp: '11.0°C', targetTemp: '11°C', humidity: '86%', capacityTon: 30, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' },
+  { id: 'Bay A1', name: 'Chamber Bay A1', zone: 'Pomegranate Zone', temp: '5.8°C', targetTemp: '6°C', humidity: '92%', capacityTon: 30, usedTon: 1.5, crop: 'Pomegranate', status: 'Optimal' },
+  { id: 'Bay A2', name: 'Chamber Bay A2', zone: 'Pomegranate Zone', temp: '6.0°C', targetTemp: '6°C', humidity: '91%', capacityTon: 30, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' },
   { id: 'Bay A3', name: 'Chamber Bay A3', zone: 'Onion Zone', temp: '1.6°C', targetTemp: '1.5°C', humidity: '68%', capacityTon: 40, usedTon: 3.2, crop: 'Onion', status: 'Optimal' },
   { id: 'Bay A4', name: 'Chamber Bay A4', zone: 'Onion Zone', temp: '1.5°C', targetTemp: '1.5°C', humidity: '66%', capacityTon: 30, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' },
   { id: 'Bay B1', name: 'Chamber Bay B1', zone: 'Grapes Zone', temp: '1.2°C', targetTemp: '1.0°C', humidity: '92%', capacityTon: 35, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' },
   { id: 'Bay B2', name: 'Chamber Bay B2', zone: 'Grapes Zone', temp: '1.4°C', targetTemp: '1.0°C', humidity: '93%', capacityTon: 50, usedTon: 4.5, crop: 'Grapes', status: 'Optimal' },
-  { id: 'Bay B3', name: 'Chamber Bay B3', zone: 'Tomato Zone', temp: '11.0°C', targetTemp: '11°C', humidity: '87%', capacityTon: 35, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' },
+  { id: 'Bay B3', name: 'Chamber Bay B3', zone: 'Pomegranate Zone', temp: '6.2°C', targetTemp: '6°C', humidity: '93%', capacityTon: 35, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' },
   { id: 'Bay B4', name: 'Chamber Bay B4', zone: 'Grapes Zone', temp: '1.1°C', targetTemp: '1.0°C', humidity: '91%', capacityTon: 30, usedTon: 0, crop: 'Empty / Ready', status: 'Ready' }
 ];
 
-// 3. 7-Day Karnataka APMC Prices strictly for Tomato, Onion, and Grapes
+// 3. 7-Day Karnataka APMC Prices strictly for Pomegranate, Onion, and Grapes
 const prices = {
-  Tomato: [
-    { day: '16 Nov', Hubballi: 2100, Dharwad: 2080, Belagavi: 2050, 'Bengaluru Yeshwanthpur': 2350 },
-    { day: '17 Nov', Hubballi: 2150, Dharwad: 2120, Belagavi: 2080, 'Bengaluru Yeshwanthpur': 2380 },
-    { day: '18 Nov', Hubballi: 2200, Dharwad: 2170, Belagavi: 2120, 'Bengaluru Yeshwanthpur': 2420 },
-    { day: '19 Nov', Hubballi: 2280, Dharwad: 2230, Belagavi: 2160, 'Bengaluru Yeshwanthpur': 2450 },
-    { day: '20 Nov', Hubballi: 2350, Dharwad: 2310, Belagavi: 2210, 'Bengaluru Yeshwanthpur': 2490 },
-    { day: '21 Nov', Hubballi: 2410, Dharwad: 2360, Belagavi: 2260, 'Bengaluru Yeshwanthpur': 2540 },
-    { day: 'Today', Hubballi: 2450, Dharwad: 2400, Belagavi: 2300, 'Bengaluru Yeshwanthpur': 2580 }
+  Pomegranate: [
+    { day: '16 Nov', Hubballi: 7600, Dharwad: 7500, Belagavi: 7700, 'Bengaluru Yeshwanthpur': 8100 },
+    { day: '17 Nov', Hubballi: 7750, Dharwad: 7650, Belagavi: 7850, 'Bengaluru Yeshwanthpur': 8250 },
+    { day: '18 Nov', Hubballi: 7900, Dharwad: 7800, Belagavi: 8000, 'Bengaluru Yeshwanthpur': 8450 },
+    { day: '19 Nov', Hubballi: 8050, Dharwad: 7950, Belagavi: 8180, 'Bengaluru Yeshwanthpur': 8650 },
+    { day: '20 Nov', Hubballi: 8200, Dharwad: 8080, Belagavi: 8320, 'Bengaluru Yeshwanthpur': 8820 },
+    { day: '21 Nov', Hubballi: 8320, Dharwad: 8180, Belagavi: 8450, 'Bengaluru Yeshwanthpur': 8980 },
+    { day: 'Today', Hubballi: 8400, Dharwad: 8250, Belagavi: 8550, 'Bengaluru Yeshwanthpur': 9100 }
   ],
   Onion: [
     { day: '16 Nov', Hubballi: 2500, Dharwad: 2540, Belagavi: 2480, 'Bengaluru Yeshwanthpur': 2700 },
@@ -102,9 +102,9 @@ const hoursAgoIso = (hours) => new Date(Date.now() - hours * 3600000).toISOStrin
 
 const batches = [
   {
-    id: 'TOM-HUB-2026-0041',
-    cropName: 'Tomato',
-    variety: 'Hybrid Vaishali / Roma',
+    id: 'POM-HUB-2026-0041',
+    cropName: 'Pomegranate',
+    variety: 'Bhagwa / Ganesh',
     farmerId: 'usr_farmer_01',
     farmerName: 'Ramesh Patil',
     farmerEmail: 'ramesh@agrichain.in',
@@ -113,27 +113,27 @@ const batches = [
     durationMonths: 1,
     chamberId: 'Bay A1',
     chamber: 'Chamber Bay A1',
-    optimalTemp: '10–12°C',
-    currentTemp: '11.2°C',
-    humidity: '88%',
+    optimalTemp: '5–7°C',
+    currentTemp: '5.8°C',
+    humidity: '92%',
     aiGrade: 'Grade A',
     grade: 'Grade A',
     freshnessScore: 96,
     blemishPct: 1.8,
-    shelfLifeDays: 21,
+    shelfLifeDays: 60,
     status: 'IN_STORAGE',
-    photoUrl: '/images/crops/tomato.jpg',
+    photoUrl: '/images/crops/pomegranate.jpg',
     requestedAt: daysAgoIso(5, 6),
     approvedAt: daysAgoIso(5, 3),
     storedAt: daysAgoIso(5, 0),
     dispatchedAt: null,
-    inspectorNotes: 'Skin color index 96% crimson red, zero surface rot, export Grade A confirmed.',
+    inspectorNotes: 'Deep ruby-red Bhagwa rind, intact crown, zero sun-scald, export Grade A confirmed.',
     inspectorName: 'Suresh Deshmukh',
     monthlyRent: 1875,
     activityHistory: [
       { step: 1, title: 'Harvest Photo Scanned & Booked', time: '5 days ago', actor: 'Ramesh Patil (Farmer)', completed: true, detail: 'AI quality scan complete — Grade A, 96% freshness verified by APMC system.' },
       { step: 2, title: 'Storage Approved & Graded', time: '5 days ago', actor: 'Suresh Deshmukh (APMC Inspector)', completed: true, detail: 'Physical inspection confirmed Grade A export quality.' },
-      { step: 3, title: 'Cold Chamber Stored', time: '5 days ago', actor: 'Chamber Bay A1', completed: true, detail: 'Assigned to Chamber Bay A1 maintained at 11.2°C, 88% RH.' },
+      { step: 3, title: 'Cold Chamber Stored', time: '5 days ago', actor: 'Chamber Bay A1', completed: true, detail: 'Assigned to Chamber Bay A1 maintained at 5.8°C, 92% RH.' },
       { step: 4, title: 'Dispatched to Market', time: 'Awaiting Order', actor: 'Wholesale Buyer', completed: false, detail: 'Produce preserved in optimal cold storage awaiting market dispatch.' }
     ]
   },
@@ -210,9 +210,9 @@ const batches = [
     ]
   },
   {
-    id: 'TOM-HUB-2026-0039',
-    cropName: 'Tomato',
-    variety: 'Hybrid Vaishali / Roma',
+    id: 'POM-HUB-2026-0039',
+    cropName: 'Pomegranate',
+    variety: 'Bhagwa / Ganesh',
     farmerId: 'usr_farmer_01',
     farmerName: 'Ramesh Patil',
     farmerEmail: 'ramesh@agrichain.in',
@@ -221,36 +221,36 @@ const batches = [
     durationMonths: 1,
     chamberId: 'Bay A2',
     chamber: 'Chamber Bay A2',
-    optimalTemp: '10–12°C',
-    currentTemp: '11.0°C',
-    humidity: '86%',
+    optimalTemp: '5–7°C',
+    currentTemp: '6.0°C',
+    humidity: '91%',
     aiGrade: 'Grade A',
     grade: 'Grade A',
     freshnessScore: 95,
     blemishPct: 1.4,
-    shelfLifeDays: 21,
+    shelfLifeDays: 60,
     status: 'DISPATCHED',
-    photoUrl: '/images/crops/tomato.jpg',
+    photoUrl: '/images/crops/pomegranate.jpg',
     requestedAt: daysAgoIso(18, 6),
     approvedAt: daysAgoIso(18, 3),
     storedAt: daysAgoIso(18, 0),
     dispatchedAt: daysAgoIso(13, 0),
-    dispatchedFreshness: 86,
-    dispatchedCondition: 'Good Condition',
+    dispatchedFreshness: 91,
+    dispatchedCondition: 'Fresh & Firm',
     daysStored: 5,
     buyerName: 'Bengaluru Fresh Retailers Ltd',
     destinationMandi: 'Bengaluru Yeshwanthpur APMC',
-    finalPricePerQuintal: 2450,
+    finalPricePerQuintal: 8400,
     vehicleNumber: 'KA-25-AB-4821',
     dispatchDetails: {
       dispatchId: 'DSP-HUB-4821',
       vehicleNumber: 'KA-25-AB-4821',
       buyerName: 'Bengaluru Fresh Retailers Ltd',
       destinationMandi: 'Bengaluru Yeshwanthpur APMC',
-      finalPricePerQuintal: 2450,
-      grossSettlementValue: 49000,
-      dispatchedFreshness: 86,
-      dispatchedCondition: 'Good Condition',
+      finalPricePerQuintal: 8400,
+      grossSettlementValue: 168000,
+      dispatchedFreshness: 91,
+      dispatchedCondition: 'Fresh & Firm',
       daysStored: 5,
       releasedFromChamber: 'Chamber Bay A2',
       releasedTons: 2.0,
@@ -259,14 +259,14 @@ const batches = [
       deliveryStatus: 'DELIVERED',
       deliveredAt: daysAgoIso(12, 16)
     },
-    inspectorNotes: 'Export Grade A firm tomatoes, uniform crimson coloration verified prior to cold-chain loading.',
+    inspectorNotes: 'Export Grade A Bhagwa pomegranates, uniform glossy ruby rind verified prior to cold-chain loading.',
     inspectorName: 'Suresh Deshmukh',
     monthlyRent: 2500,
     activityHistory: [
       { step: 1, title: 'Harvest Photo Scanned & Booked', time: '18 days ago', actor: 'Ramesh Patil (Farmer)', completed: true, detail: 'AI quality scan complete — Grade A, 95% freshness verified by APMC system.' },
       { step: 2, title: 'Storage Approved & Graded', time: '18 days ago', actor: 'Suresh Deshmukh (APMC Inspector)', completed: true, detail: 'Physical inspection confirmed official Grade A quality.' },
-      { step: 3, title: 'Cold Chamber Stored', time: '18 days ago', actor: 'Chamber Bay A2', completed: true, detail: 'Stored in Chamber Bay A2 maintained at 11.0°C, 86% RH.' },
-      { step: 4, title: 'Dispatched to Market', time: '13 days ago', actor: 'Suresh Deshmukh · KA-25-AB-4821', completed: true, detail: 'Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4821 · ₹2450/qtl' },
+      { step: 3, title: 'Cold Chamber Stored', time: '18 days ago', actor: 'Chamber Bay A2', completed: true, detail: 'Stored in Chamber Bay A2 maintained at 6.0°C, 91% RH.' },
+      { step: 4, title: 'Dispatched to Market', time: '13 days ago', actor: 'Suresh Deshmukh · KA-25-AB-4821', completed: true, detail: 'Dispatched via KA-25-AB-4821 to Bengaluru Yeshwanthpur APMC (Bengaluru Fresh Retailers Ltd) · Gate Pass DSP-HUB-4821 · ₹8400/qtl' },
       { step: 5, title: 'Delivered at Destination Mandi', time: '12 days ago', actor: 'Suresh Deshmukh · KA-25-AB-4821', completed: true, detail: 'Confirmed Delivered at Bengaluru Yeshwanthpur APMC via KA-25-AB-4821 · Gate Pass DSP-HUB-4821' }
     ]
   },

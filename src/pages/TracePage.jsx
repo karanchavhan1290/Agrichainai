@@ -89,7 +89,7 @@ export default function TracePage() {
       setLoading(true);
       setNotFoundError(null);
       try {
-        const idToFetch = batchId || 'TOM-HUB-2026-0041';
+        const idToFetch = batchId || 'POM-HUB-2026-0041';
         const data = await api.getBatch(idToFetch);
         if (!cancelled) setBatchData(data.batch);
       } catch (err) {
@@ -277,7 +277,7 @@ export default function TracePage() {
             type="text"
             value={searchId}
             onChange={(e) => setSearchId(e.target.value)}
-            placeholder="Enter Batch ID (e.g. TOM-HUB-2026-0041)"
+            placeholder="Enter Batch ID (e.g. POM-HUB-2026-0041)"
             className="w-full h-10 rounded-lg border border-[#D5D9D6] bg-[#F7F8F5] focus:bg-white focus:border-[#0B5D2A] pl-9 pr-3 text-sm font-mono-nums text-[#11140F] placeholder:font-sans placeholder:text-[#8E9490] focus:outline-none"
           />
         </div>
@@ -299,10 +299,10 @@ export default function TracePage() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
             {[
-              'TOM-HUB-2026-0041',
+              'POM-HUB-2026-0041',
               'ONI-DHW-2026-0042',
               'GRP-BLG-2026-0043',
-              'TOM-HUB-2026-0039',
+              'POM-HUB-2026-0039',
             ].map((sampleId) => (
               <button
                 key={sampleId}

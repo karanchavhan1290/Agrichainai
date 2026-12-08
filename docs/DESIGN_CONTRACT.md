@@ -11,7 +11,7 @@
 - **Soft Sage Accent:** `#A8BFB4`
 - **Secondary Ink:** `#5A5E64` / Muted Ink: `#747C6B`
 - **Chart Secondary Series:** `#0284C7`
-- **Commodity Dots (`6px`):** Tomato `#DC2626`, Onion `#7C3AED`, Grapes `#16A34A`
+- **Commodity Dots (`6px`):** Pomegranate `#DC2626`, Onion `#7C3AED`, Grapes `#16A34A`
 
 ## 2. Confident Operational Type Scale
 - **Root (`html, body, #root`):** `16px` (`Inter`, system-ui, sans-serif)
@@ -30,5 +30,5 @@
 
 ## 4. Domain & Compliance Locks
 - Strictly plain English across all 5 routes (`/login`, `/farmer`, `/manager`, `/admin`, `/trace/:batchId`). Zero emojis, zero blockchain/SHA-256/ledger terminology, zero QR codes, zero Kisan AI.
-- Supported commodities strictly locked to **Tomato**, **Onion**, and **Grapes**.
+- Supported commodities strictly locked to **Pomegranate**, **Onion**, and **Grapes**.
 

@@ -270,16 +270,16 @@ export default function ManagerPage() {
       ]);
       if (token !== auditTokenRef.current) return;
 
-      if (!result.accepted || !result.isCrop) {
+      if (!result.accepted || !result.isCrop || result.isSupportedCrop === false) {
         setAuditResult(null);
         setAuditError(
-          result.reason || 'Could not verify submitted photo as Tomato, Onion, or Grapes harvest.'
+          result.reason || 'Could not verify submitted photo as Pomegranate, Onion, or Grapes harvest.'
         );
         return;
       }
 
-      const detectedCrop = result.cropType || result.crop || result.cropName || 'Tomato';
-      const submittedCrop = selectedIntakeBatch.cropName || selectedIntakeBatch.cropType || 'Tomato';
+      const detectedCrop = result.detectedCrop || result.cropType || result.crop || result.cropName || 'Pomegranate';
+      const submittedCrop = selectedIntakeBatch.cropName || selectedIntakeBatch.cropType || 'Pomegranate';
       if (detectedCrop.toLowerCase() !== submittedCrop.toLowerCase()) {
         setAuditResult(null);
         setAuditError(

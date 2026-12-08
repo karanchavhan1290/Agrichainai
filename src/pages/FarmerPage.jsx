@@ -385,12 +385,12 @@ export default function FarmerPage() {
                 Farmer Cold-Chain Portal
               </h1>
               <p className="text-[#E2E8E2] text-sm mt-1">
-                Hubballi–Dharwad APMC · Tomato, Onion &amp; Grapes Storage
+                Hubballi–Dharwad APMC · Pomegranate, Onion &amp; Grapes Storage
               </p>
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              {['Tomato', 'Onion', 'Grapes'].map((crop) => (
+              {['Pomegranate', 'Onion', 'Grapes'].map((crop) => (
                 <div
                   key={crop}
                   className="bg-[#11140F]/75 backdrop-blur-sm border border-white/15 rounded-lg p-1.5 flex flex-col items-center gap-1"
@@ -686,7 +686,7 @@ export default function FarmerPage() {
                   <div className="space-y-4">
                     {filteredLots.map((batch) => {
                       const badge = getStatusBadge(batch.status);
-                      const cropType = batch.cropName || batch.cropType || 'Tomato';
+                      const cropType = batch.cropName || batch.cropType || 'Pomegranate';
                       const cropRule = getCropThermalRule(cropType);
                       const qtl = Number(batch.quantityQuintals || 0);
                       const tons = (qtl / 10).toFixed(1);
@@ -706,8 +706,8 @@ export default function FarmerPage() {
                           ? {
                               id: batch.chamberId || batch.chamber,
                               name: batch.chamber || batch.chamberId,
-                              temp: batch.currentTemp || batch.optimalTemp || '11.0°C',
-                              humidity: batch.humidity || '87%',
+                              temp: batch.currentTemp || batch.optimalTemp || '6.0°C',
+                              humidity: batch.humidity || '92%',
                             }
                           : null);
 

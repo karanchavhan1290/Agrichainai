@@ -37,7 +37,7 @@ const MANDI_OPTIONS = [
   'Hubballi APMC Yard',
 ];
 
-const CROP_FILTERS = ['All', 'Tomato', 'Onion', 'Grapes'];
+const CROP_FILTERS = ['All', 'Pomegranate', 'Onion', 'Grapes'];
 
 function formatName(name) {
   if (!name) return '';
@@ -50,7 +50,7 @@ function formatName(name) {
 
 function getMandiReferenceRates(cropName, destinationMandi) {
   const cfg = getCropConfig(cropName);
-  const series = CROP_APMC_PRICE_SERIES[cfg.name] || CROP_APMC_PRICE_SERIES.Tomato;
+  const series = CROP_APMC_PRICE_SERIES[cfg.name] || CROP_APMC_PRICE_SERIES.Pomegranate;
   const todayRow = series[series.length - 1] || {};
   const d = String(destinationMandi || '').toLowerCase();
   let mandiKey = 'Hubballi';

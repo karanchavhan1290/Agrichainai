@@ -15,10 +15,13 @@ env.useBrowserCache = true;
 const CLIP_MODEL_ID = 'Xenova/clip-vit-base-patch32';
 const CLIP_LOAD_TIMEOUT_MS = 12000;
 
+const UNSUPPORTED_IMAGE_REASON =
+  'Unsupported image: Only Pomegranate, Grapes, and Onion photos are accepted. Please upload a clear photo of one of these three crops.';
+
 const CLIP_LABELS = [
   // ACCEPTED INDIAN APMC PRODUCE CROPS (max 2 balanced prompts per crop)
-  { crop: 'Tomato', accepted: true, text: 'a close-up photo of fresh tomatoes' },
-  { crop: 'Tomato', accepted: true, text: 'a crate of ripe or semi-ripe tomatoes' },
+  { crop: 'Pomegranate', accepted: true, text: 'a close-up photo of fresh ruby red pomegranates' },
+  { crop: 'Pomegranate', accepted: true, text: 'a crate of harvested whole pomegranates with intact crowns' },
 
   { crop: 'Onion', accepted: true, text: 'a close-up photo of fresh red or purple onions' },
   { crop: 'Onion', accepted: true, text: 'a pile of harvested dry onions' },
@@ -27,24 +30,23 @@ const CLIP_LABELS = [
   { crop: 'Grapes', accepted: true, text: 'a bunch of fresh purple or black grapes' },
 
   // DEDICATED UNSUPPORTED PRODUCE & NON-CROP PROMPTS (1 item = 1 prompt)
+  { crop: null, accepted: false, shortName: 'tomatoes', text: 'a photo of fresh red tomatoes' },
   { crop: null, accepted: false, shortName: 'potatoes', text: 'a photo of raw brown potatoes' },
   { crop: null, accepted: false, shortName: 'sprouting potatoes', text: 'a photo of sprouting potatoes' },
   { crop: null, accepted: false, shortName: 'oranges or citrus fruit', text: 'a photo of fresh oranges or citrus fruit' },
   { crop: null, accepted: false, shortName: 'apples', text: 'a photo of fresh apples' },
   { crop: null, accepted: false, shortName: 'bananas', text: 'a photo of fresh bananas' },
   { crop: null, accepted: false, shortName: 'mangoes', text: 'a photo of fresh mangoes' },
-  { crop: null, accepted: false, shortName: 'carrots or ginger', text: 'a photo of fresh carrots or ginger' },
-  { crop: null, accepted: false, shortName: 'lemons, limes, or watermelon', text: 'a photo of fresh lemons, limes, or watermelon' },
   { crop: null, accepted: false, shortName: 'leafy vegetables, cabbage, or cauliflower', text: 'a photo of green leafy vegetables, cabbage, or cauliflower' },
   { crop: null, accepted: false, shortName: 'non-produce object or screen', text: 'a photo of a person, selfie, text, screen, or non-food object' },
 ];
 
 const CROP_SPECS = {
-  Tomato: {
-    optimalTemp: '10–12°C',
-    optimalHumidity: '85–90%',
-    ambientShelfDays: 4,
-    coldShelfDays: 21,
+  Pomegranate: {
+    optimalTemp: '5–7°C',
+    optimalHumidity: '90–95%',
+    ambientShelfDays: 10,
+    coldShelfDays: 60,
   },
   Onion: {
     optimalTemp: '0–2°C',
@@ -90,6 +92,37 @@ export function subscribeCropVisionStatus(listener) {
 function emitProgress(onProgress, step, message) {
   if (typeof onProgress !== 'function') return;
   onProgress({ step, stage: `stage${step}`, message });
+}
+
+function buildUnsupportedResult({
+  photoDataUrl = null,
+  stageFailed = 'clip_zeroshot',
+  detectedLabel = 'Unsupported image',
+  confidence = 85,
+  reason = UNSUPPORTED_IMAGE_REASON,
+} = {}) {
+  return {
+    accepted: false,
+    isCrop: false,
+    isValidCrop: false,
+    isSupportedCrop: false,
+    detectedCrop: null,
+    stageFailed,
+    detectedLabel,
+    confidence,
+    reason: reason || UNSUPPORTED_IMAGE_REASON,
+    ...(photoDataUrl ? { photoDataUrl } : {}),
+  };
+}
+
+function normalizeExpectedCropName(expectedCrop) {
+  if (!expectedCrop || typeof expectedCrop !== 'string') return null;
+  const trimmed = expectedCrop.trim().toLowerCase();
+  if (!trimmed || trimmed === 'auto' || trimmed === 'all') return null;
+  if (trimmed.includes('pomegranate')) return 'Pomegranate';
+  if (trimmed.includes('grape')) return 'Grapes';
+  if (trimmed.includes('onion')) return 'Onion';
+  return null;
 }
 
 function normalizeVector(rawArray) {
@@ -263,8 +296,9 @@ function rgbToHsv(r, g, b) {
 }
 
 /**
- * Deterministic Canvas HSV color, blue/text rejection, and local edge texture analyzer.
- * Serves both pre-flight quality checks and the offline presentation-safe fallback classifier.
+ * Deterministic Canvas HSV color distribution, cluster edge variance, and background analyzer.
+ * Distinguishes Pomegranate (deep crimson/ruby red rind), Grapes (clustered green/purple berries),
+ * and Onion (papery golden/copper/red-purple skins) while rejecting unsupported crops & non-crops.
  */
 function analyzeCanvasHsvAndTexture(canvas) {
   const w = canvas.width;
@@ -273,6 +307,7 @@ function analyzeCanvasHsvAndTexture(canvas) {
   const { data } = ctx.getImageData(0, 0, w, h);
 
   let sampleCount = 0;
+  let fgSampleCount = 0;
   let extremeBWCount = 0;
   let lumSum = 0;
   let lumSqSum = 0;
@@ -285,22 +320,19 @@ function analyzeCanvasHsvAndTexture(canvas) {
   let bSqSum = 0;
   let edgeSum = 0;
 
-  let fgSampleCount = 0;
-  let redTomatoPixels = 0;
-  let pureTomatoRedPixels = 0;
-  let crimsonTomatoPixels = 0;
+  let rubyPomegranatePixels = 0;
+  let pinkishRedPixels = 0;
   let brightPureOrangePixels = 0;
   let citrusOrangeYellowPixels = 0;
   let citrusOrangeBananaPixels = 0;
   let orangeYellowPixels = 0;
   let strongCrimsonPixels = 0;
-  let greenYellowPixels = 0;
   let greenGrapePixels = 0;
   let vividGreenPixels = 0;
   let purpleGrapePixels = 0;
   let tanBrownPotatoPixels = 0;
   let magentaOnionPixels = 0;
-  let paperyRedBrownPixels = 0;
+  let paperyCopperOnionPixels = 0;
   let blueScreenPixels = 0;
 
   for (let y = 0; y < h; y += 2) {
@@ -339,14 +371,12 @@ function analyzeCanvasHsvAndTexture(canvas) {
           Math.abs(b - data[rightIdx + 2]);
       }
 
-      if ((hue <= 20 || hue >= 340) && sat >= 0.35 && val >= 0.16) {
-        redTomatoPixels += 1;
+      // Pomegranate: deep crimson/ruby red to pinkish-red leathery rind
+      if ((hue <= 16 || hue >= 332) && sat >= 0.3 && val >= 0.14) {
+        pinkishRedPixels += 1;
       }
-      if ((hue <= 15 || hue >= 345) && sat >= 0.28 && val >= 0.15) {
-        pureTomatoRedPixels += 1;
-      }
-      if ((hue <= 16 || hue >= 342) && sat >= 0.42 && val >= 0.16) {
-        crimsonTomatoPixels += 1;
+      if ((hue <= 14 || hue >= 335) && sat >= 0.36 && val >= 0.14 && val <= 0.86) {
+        rubyPomegranatePixels += 1;
       }
       if (hue >= 22 && hue <= 38 && sat >= 0.65 && val >= 0.25) {
         brightPureOrangePixels += 1;
@@ -363,17 +393,14 @@ function analyzeCanvasHsvAndTexture(canvas) {
       if ((hue <= 14 || hue >= 344) && sat >= 0.45 && val >= 0.16) {
         strongCrimsonPixels += 1;
       }
-      if (hue > 24 && hue <= 105 && sat >= 0.25 && val >= 0.2) {
-        greenYellowPixels += 1;
-      }
-      // Genuine grape green (62°-148°, S >= 22%)
+      // Genuine grape green (62°-148°, S >= 22%, e.g. #7CB342 / #9CCC65)
       if (hue >= 62 && hue <= 148 && sat >= 0.22 && val >= 0.14) {
         greenGrapePixels += 1;
       }
       if (hue >= 62 && hue <= 150 && sat >= 0.32 && val >= 0.18) {
         vividGreenPixels += 1;
       }
-      // Genuine purple / black-indigo grape pixels (245°-330° or glossy dark purple)
+      // Genuine purple / black-indigo grape pixels (#4A148C / #311B92, 245°-330° or glossy dark purple)
       if (
         (hue >= 245 && hue <= 330 && sat >= 0.14 && val >= 0.06 && val <= 0.72) ||
         (hue >= 235 && hue <= 335 && sat >= 0.12 && val >= 0.04 && val <= 0.24)
@@ -387,8 +414,8 @@ function analyzeCanvasHsvAndTexture(canvas) {
       if (hue >= 295 && hue <= 344 && sat >= 0.18 && val >= 0.12 && val <= 0.85) {
         magentaOnionPixels += 1;
       }
-      if ((hue <= 20 || hue >= 325) && sat >= 0.22 && sat <= 0.72 && val >= 0.15 && val <= 0.75) {
-        paperyRedBrownPixels += 1;
+      if ((hue <= 24 || hue >= 325) && sat >= 0.2 && sat <= 0.68 && val >= 0.18 && val <= 0.78) {
+        paperyCopperOnionPixels += 1;
       }
       if (hue >= 175 && hue <= 245 && sat >= 0.16 && val >= 0.22) {
         blueScreenPixels += 1;
@@ -409,15 +436,15 @@ function analyzeCanvasHsvAndTexture(canvas) {
   const bStd = Math.sqrt(Math.max(0, bSqSum / total - (bSum / total) ** 2));
   const colorVariance = (rStd + gStd + bStd) / 3;
 
-  const redRatio = redTomatoPixels / total;
-  const pureTomatoRedFgRatio = pureTomatoRedPixels / fgTotal;
-  const crimsonRatio = crimsonTomatoPixels / total;
+  const pinkishRedRatio = pinkishRedPixels / total;
+  const rubyRedFgRatio = rubyPomegranatePixels / fgTotal;
+  const pinkishRedFgRatio = pinkishRedPixels / fgTotal;
+  const rubyRatio = rubyPomegranatePixels / total;
   const brightPureOrangeFgRatio = brightPureOrangePixels / fgTotal;
   const citrusOrangeYellowFgRatio = citrusOrangeYellowPixels / fgTotal;
   const citrusBananaRatio = citrusOrangeBananaPixels / total;
   const orangeRatio = orangeYellowPixels / total;
   const strongCrimsonRatio = strongCrimsonPixels / total;
-  const greenYellowRatio = greenYellowPixels / total;
   const greenGrapeRatio = greenGrapePixels / total;
   const vividGreenFgRatio = vividGreenPixels / fgTotal;
   const purpleGrapeRatio = purpleGrapePixels / total;
@@ -426,10 +453,10 @@ function analyzeCanvasHsvAndTexture(canvas) {
   const tanBrownPotatoFgRatio = tanBrownPotatoPixels / fgTotal;
   const magentaRatio = magentaOnionPixels / total;
   const magentaFgRatio = magentaOnionPixels / fgTotal;
-  const paperyRatio = paperyRedBrownPixels / total;
+  const paperyRatio = paperyCopperOnionPixels / total;
   const blueScreenRatio = blueScreenPixels / total;
 
-  // Onion: magenta/purple-red bulbs + papery brown-crimson skin
+  // Onion: magenta/purple-red bulbs + papery golden-copper skin with smooth gradients
   const onionScore = Math.min(
     1,
     Math.max(
@@ -437,39 +464,48 @@ function analyzeCanvasHsvAndTexture(canvas) {
       magentaRatio * 5.2 +
         paperyRatio * 2.2 +
         (strongCrimsonRatio >= 0.18 && magentaRatio >= 0.03 ? 0.22 : 0) -
-        purpleGrapeRatio * 0.6
+        purpleGrapeRatio * 0.6 -
+        vividGreenFgRatio * 0.45
     )
   );
 
-  // Grapes: crisp green grape clusters (low red/orange/tan potato) or deep violet-purple/black table grapes
+  // Grapes: tightly clustered green-yellow (#7CB342/#9CCC65) or deep purple-black (#4A148C/#311B92) berries
   let grapesScore = 0;
   if (
     tanBrownPotatoFgRatio <= genuineGrapeFgRatio &&
     genuineGrapeFgRatio >= 0.18 &&
     greenGrapeRatio >= 0.18 &&
-    redRatio < 0.12 &&
-    orangeRatio < 0.16
+    pinkishRedRatio < 0.14 &&
+    orangeRatio < 0.16 &&
+    edgeAvg >= 3.0
   ) {
-    grapesScore = Math.min(1, greenGrapeRatio * 1.9 + avgSat * 0.28 - redRatio * 1.1);
+    grapesScore = Math.min(1, greenGrapeRatio * 1.9 + avgSat * 0.28 - pinkishRedRatio * 1.1);
   } else if (
     tanBrownPotatoFgRatio <= genuineGrapeFgRatio &&
     genuineGrapeFgRatio >= 0.18 &&
     purpleGrapeRatio >= 0.14 &&
-    paperyRatio < 0.18
+    paperyRatio < 0.18 &&
+    edgeAvg >= 2.8
   ) {
     grapesScore = Math.min(1, purpleGrapeRatio * 2.5 + avgSat * 0.18 - paperyRatio * 0.7);
   } else {
     grapesScore = Math.min(0.35, grapeHueRatio * 0.75);
   }
 
-  // Tomato: ripe crimson/scarlet red OR glossy green/orange semi-ripe crate tomatoes (rejects citrus oranges & bananas)
-  let tomatoScore;
-  if (crimsonRatio >= 0.15 && avgSat >= 0.42) {
-    tomatoScore = Math.min(1, crimsonRatio * 2.4 + (greenYellowRatio >= 0.2 ? greenYellowRatio * 0.3 : 0));
-  } else if (greenYellowRatio >= 0.4 && (orangeRatio >= 0.1 || redRatio >= 0.08) && crimsonRatio >= 0.04 && avgSat >= 0.55) {
-    tomatoScore = Math.min(0.95, greenYellowRatio * 0.7 + orangeRatio * 1.1 + crimsonRatio * 1.8 + avgSat * 0.18);
+  // Pomegranate: deep crimson/ruby red to pinkish-red leathery rind with strong red saturation
+  let pomegranateScore = 0;
+  if (
+    rubyRedFgRatio >= 0.18 &&
+    avgSat >= 0.35 &&
+    brightPureOrangeFgRatio < 0.22 &&
+    tanBrownPotatoFgRatio < 0.38
+  ) {
+    pomegranateScore = Math.min(
+      1,
+      rubyRatio * 2.4 + (pinkishRedFgRatio >= 0.25 ? 0.14 : 0) + avgSat * 0.15
+    );
   } else {
-    tomatoScore = Math.min(0.4, crimsonRatio * 1.6);
+    pomegranateScore = Math.min(0.38, rubyRatio * 1.5);
   }
 
   return {
@@ -479,19 +515,19 @@ function analyzeCanvasHsvAndTexture(canvas) {
     colorVariance,
     edgeAvg,
     blueScreenRatio,
-    tomatoScore,
+    pomegranateScore,
     onionScore,
     grapesScore,
-    tomatoRatio: Math.min(1, redRatio + (orangeRatio >= 0.1 ? greenYellowRatio * 0.4 : 0)),
+    pomegranateRatio: Math.min(1, pinkishRedRatio),
     onionRatio: Math.min(1, magentaRatio + paperyRatio),
     grapesRatio: grapeHueRatio,
-    redRatio,
-    pureTomatoRedFgRatio,
-    crimsonRatio,
+    pinkishRedRatio,
+    pinkishRedFgRatio,
+    rubyRatio,
+    rubyRedFgRatio,
     brightPureOrangeFgRatio,
     citrusOrangeYellowFgRatio,
     citrusBananaRatio,
-    greenYellowRatio,
     vividGreenFgRatio,
     grapeHueRatio,
     genuineGrapeFgRatio,
@@ -501,63 +537,57 @@ function analyzeCanvasHsvAndTexture(canvas) {
 }
 
 /**
- * Mandatory post-CLIP / post-classification pixel color sanity gate.
- * Blocks earthy brown/sprouting potatoes misclassified as Grapes, citrus oranges as Tomato,
- * and vivid green / bright orange-yellow produce misclassified as Onion.
+ * Mandatory post-CLIP / post-classification pixel color & cluster sanity gate.
+ * Enforces Pomegranate, Grapes, and Onion physical signatures and rejects other produce.
  */
 function validatePredictedCropPixels(predictedCrop, stats) {
   if (predictedCrop === 'Grapes') {
     if (stats.tanBrownPotatoFgRatio > stats.genuineGrapeFgRatio || stats.genuineGrapeFgRatio < 0.18) {
       return {
         valid: false,
-        detectedLabel:
-          stats.tanBrownPotatoFgRatio > stats.genuineGrapeFgRatio
-            ? 'potatoes or earthy brown produce'
-            : 'non-grape foliage or produce',
-        reason:
-          'Unsupported produce detected (earthy tan/brown skin or insufficient grape coloration). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+        detectedLabel: 'Unsupported produce or non-grape coloration',
+        reason: UNSUPPORTED_IMAGE_REASON,
       };
     }
-  } else if (predictedCrop === 'Tomato') {
+  } else if (predictedCrop === 'Pomegranate') {
     if (
       stats.brightPureOrangeFgRatio >= 0.2 &&
-      stats.pureTomatoRedFgRatio < 0.12 &&
-      stats.brightPureOrangeFgRatio > stats.pureTomatoRedFgRatio
+      stats.rubyRedFgRatio < 0.15 &&
+      stats.brightPureOrangeFgRatio > stats.rubyRedFgRatio
     ) {
       return {
         valid: false,
-        detectedLabel: 'oranges or citrus fruit',
-        reason:
-          'Unsupported produce detected (bright orange citrus coloration). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+        detectedLabel: 'Oranges or citrus fruit',
+        reason: UNSUPPORTED_IMAGE_REASON,
       };
     }
-    if (
-      stats.citrusOrangeYellowFgRatio >= 0.28 &&
-      stats.pureTomatoRedFgRatio < 0.08 &&
-      stats.greenYellowRatio < 0.25
-    ) {
+    if (stats.vividGreenFgRatio >= 0.32 && stats.rubyRedFgRatio < 0.14) {
       return {
         valid: false,
-        detectedLabel: 'citrus or yellow fruit',
-        reason:
-          'Unsupported produce detected (bright yellow/orange coloration). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+        detectedLabel: 'Green foliage or non-pomegranate produce',
+        reason: UNSUPPORTED_IMAGE_REASON,
+      };
+    }
+    if (stats.rubyRedFgRatio < 0.14 && stats.pinkishRedFgRatio < 0.16) {
+      return {
+        valid: false,
+        detectedLabel: 'Insufficient ruby-red rind profile',
+        reason: UNSUPPORTED_IMAGE_REASON,
       };
     }
   } else if (predictedCrop === 'Onion') {
     if (stats.vividGreenFgRatio >= 0.28 && stats.magentaFgRatio < 0.1) {
       return {
         valid: false,
-        detectedLabel: 'green vegetables or fruit',
-        reason:
-          'Unsupported produce detected (vivid green coloration does not match dry onions). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+        detectedLabel: 'Green vegetables or fruit',
+        reason: UNSUPPORTED_IMAGE_REASON,
       };
     }
     if (stats.citrusOrangeYellowFgRatio >= 0.24 && stats.magentaFgRatio < 0.1) {
       return {
         valid: false,
-        detectedLabel: 'oranges or yellow produce',
-        reason:
-          'Unsupported produce detected (bright citrus-orange or yellow coloration). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+        detectedLabel: 'Oranges or yellow produce',
+        reason: UNSUPPORTED_IMAGE_REASON,
       };
     }
   }
@@ -645,6 +675,9 @@ export function getGradeExplanation(grade, options = {}) {
   if (options.cropName === 'Grapes' && grade !== 'Grade A') {
     return 'Minor berry softening or stem browning detected — recommend prompt high-humidity cold storage or dispatch.';
   }
+  if (options.cropName === 'Pomegranate' && grade === 'Grade A') {
+    return 'Glossy ruby-red rind with minimal surface scald — ideal for 5–7°C high-humidity cold storage.';
+  }
   if (grade === 'Grade A') {
     return 'Healthy skin color, minimal surface blemishes — eligible for full cold-chain storage.';
   }
@@ -657,7 +690,7 @@ export function getGradeExplanation(grade, options = {}) {
 export function recalculateScanForCrop(existingScan, targetCropName) {
   if (!existingScan || (!existingScan.isCrop && !existingScan.accepted)) return existingScan;
   const config = getCropConfig(targetCropName);
-  const spec = CROP_SPECS[config.name] || CROP_SPECS.Tomato;
+  const spec = CROP_SPECS[config.name] || CROP_SPECS.Pomegranate;
   const aiGrade = existingScan.aiGrade || existingScan.grade || 'Grade A';
   const gradeFactor = aiGrade === 'Grade A' ? 1.0 : aiGrade === 'Grade B' ? 0.72 : 0.42;
 
@@ -672,6 +705,7 @@ export function recalculateScanForCrop(existingScan, targetCropName) {
     crop: config.name,
     cropType: config.name,
     cropName: config.name,
+    detectedCrop: existingScan.detectedCrop || config.name,
     variety: config.variety,
     optimalTemp: spec.optimalTemp,
     optimalHumidity: spec.optimalHumidity,
@@ -686,6 +720,23 @@ export function recalculateScanForCrop(existingScan, targetCropName) {
   };
 }
 
+function buildMismatchResult(detectedCrop, expectedCrop, confidence, photoDataUrl) {
+  return {
+    accepted: false,
+    isCrop: true,
+    isValidCrop: false,
+    isSupportedCrop: true,
+    mismatch: true,
+    stageFailed: 'crop_mismatch',
+    detectedCrop,
+    expectedCrop,
+    detectedLabel: `${detectedCrop} (${confidence}% match)`,
+    confidence,
+    reason: `Crop mismatch: Uploaded photo looks like ${detectedCrop}, not ${expectedCrop}. Please select ${detectedCrop} or upload a clear ${expectedCrop} photo.`,
+    photoDataUrl,
+  };
+}
+
 /**
  * Presentation-safe Canvas HSV Color & Texture Analyzer fallback.
  * Never depends on external ImageNet models or labels.
@@ -693,31 +744,22 @@ export function recalculateScanForCrop(existingScan, targetCropName) {
 function runCanvasHsvFallback(canvas200, preStats, photoDataUrl, natW, natH, fileMeta, onProgress, startTime) {
   emitProgress(onProgress, 2, 'Running Canvas HSV color & texture classification...');
 
-  // Guard against blue/screen UI screenshots, high-contrast documents, and wide landscapes/selfies
-  if (preStats.blueScreenRatio > 0.38 && preStats.redRatio < 0.12 && preStats.grapesScore < 0.42) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+  if (preStats.blueScreenRatio > 0.38 && preStats.pinkishRedRatio < 0.12 && preStats.grapesScore < 0.42) {
+    return buildUnsupportedResult({
+      photoDataUrl,
       stageFailed: 'canvas_hsv_noncrop',
       detectedLabel: 'Screen or cool-toned non-crop image',
       confidence: 92,
-      reason: 'Screen, UI, or non-produce image detected. Only real Tomato, Onion, and Grapes harvest photos are accepted.',
-      photoDataUrl,
-    };
+    });
   }
 
   if (preStats.extremeWhiteBlackRatio > 0.45 && preStats.avgSat < 0.22) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+    return buildUnsupportedResult({
+      photoDataUrl,
       stageFailed: 'canvas_hsv_document',
       detectedLabel: 'Document or monochrome graphic',
       confidence: 94,
-      reason: 'Document, text screenshot, or monochrome image detected. Please upload a real Tomato, Onion, or Grapes harvest photo.',
-      photoDataUrl,
-    };
+    });
   }
 
   if (
@@ -725,94 +767,80 @@ function runCanvasHsvFallback(canvas200, preStats, photoDataUrl, natW, natH, fil
     preStats.avgSat < 0.45 &&
     preStats.grapeHueRatio < 0.18 &&
     preStats.onionRatio < 0.12 &&
-    preStats.redRatio < 0.12
+    preStats.pinkishRedRatio < 0.12
   ) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+    return buildUnsupportedResult({
+      photoDataUrl,
       stageFailed: 'canvas_hsv_scene',
       detectedLabel: 'Non-produce outdoor scene or background',
       confidence: 88,
-      reason: 'Could not verify this image as a close-up of fresh Tomato, Onion, or Grapes harvest.',
-      photoDataUrl,
-    };
+    });
   }
 
   // Reject earthy tan/brown potatoes (including sprouting potatoes), citrus oranges, and bananas
   if (
     preStats.tanBrownPotatoFgRatio >= 0.28 &&
-    preStats.pureTomatoRedFgRatio < 0.1 &&
+    preStats.rubyRedFgRatio < 0.1 &&
     preStats.magentaFgRatio < 0.08 &&
     preStats.genuineGrapeFgRatio < 0.28
   ) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
-      stageFailed: 'canvas_hsv_potato_or_root',
-      detectedLabel: 'potatoes or earthy root produce',
-      confidence: 91,
-      reason: 'Unsupported produce detected (potatoes or earthy brown produce). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+    return buildUnsupportedResult({
       photoDataUrl,
-    };
+      stageFailed: 'canvas_hsv_potato_or_root',
+      detectedLabel: 'Potatoes or earthy root produce',
+      confidence: 91,
+    });
   }
 
   if (
     preStats.citrusBananaRatio >= 0.25 &&
-    preStats.crimsonRatio < 0.08 &&
+    preStats.rubyRedFgRatio < 0.1 &&
     preStats.grapesScore < 0.45 &&
     preStats.onionScore < 0.45
   ) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
-      stageFailed: 'canvas_hsv_unsupported_fruit',
-      detectedLabel: 'Non-supported fruit or produce',
-      confidence: 90,
-      reason: 'Unsupported produce detected (such as orange, banana, apple, or potato). This APMC terminal only accepts Tomato, Onion, and Grapes.',
+    return buildUnsupportedResult({
       photoDataUrl,
-    };
+      stageFailed: 'canvas_hsv_unsupported_fruit',
+      detectedLabel: 'Unsupported fruit or citrus',
+      confidence: 90,
+    });
   }
 
   const candidates = [
-    { crop: 'Tomato', score: preStats.tomatoScore },
+    { crop: 'Pomegranate', score: preStats.pomegranateScore },
     { crop: 'Onion', score: preStats.onionScore },
     { crop: 'Grapes', score: preStats.grapesScore },
   ].sort((a, b) => b.score - a.score);
 
   const winner = candidates[0];
-  if (!winner || winner.score < 0.42 || preStats.edgeAvg < 2.2) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
-      stageFailed: 'canvas_hsv_unmatched',
-      detectedLabel: 'Unverified non-produce subject',
-      confidence: Math.max(55, Math.round((1 - (winner?.score || 0)) * 100)),
-      reason: 'Photo does not match Tomato, Onion, or Grapes harvest characteristics. Please upload a clear produce photograph.',
+  if (!winner || winner.score < 0.45 || preStats.edgeAvg < 2.2) {
+    return buildUnsupportedResult({
       photoDataUrl,
-    };
+      stageFailed: 'canvas_hsv_unmatched',
+      detectedLabel: 'Unsupported subject',
+      confidence: Math.max(55, Math.round((1 - (winner?.score || 0)) * 100)),
+    });
   }
 
   const fallbackSanity = validatePredictedCropPixels(winner.crop, preStats);
   if (!fallbackSanity.valid) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+    return buildUnsupportedResult({
+      photoDataUrl,
       stageFailed: 'canvas_hsv_sanity_gate',
       detectedLabel: fallbackSanity.detectedLabel,
       confidence: 90,
       reason: fallbackSanity.reason,
-      photoDataUrl,
-    };
+    });
+  }
+
+  const matchPct = Math.min(96, Math.max(74, Math.round(winner.score * 100)));
+  const expectedCrop = normalizeExpectedCropName(fileMeta?.expectedCrop);
+  if (expectedCrop && expectedCrop !== winner.crop) {
+    return buildMismatchResult(winner.crop, expectedCrop, matchPct, photoDataUrl);
   }
 
   emitProgress(onProgress, 3, 'Measuring pixel freshness, blemishes & grade...');
   const gradeStats = gradeForegroundPixels(canvas200, winner.crop);
-  const matchPct = Math.min(96, Math.max(74, Math.round(winner.score * 100)));
   const endTime = typeof performance !== 'undefined' ? performance.now() : Date.now();
   const scanDurationMs = Math.round(endTime - startTime);
 
@@ -820,6 +848,8 @@ function runCanvasHsvFallback(canvas200, preStats, photoDataUrl, natW, natH, fil
     accepted: true,
     isCrop: true,
     isValidCrop: true,
+    isSupportedCrop: true,
+    detectedCrop: winner.crop,
     grade: gradeStats.aiGrade,
     aiGrade: gradeStats.aiGrade,
     freshnessScore: gradeStats.freshnessScore,
@@ -836,7 +866,7 @@ function runCanvasHsvFallback(canvas200, preStats, photoDataUrl, natW, natH, fil
     resolution: `${natW}×${natH}px`,
     scanDurationMs,
     pixelMetrics: {
-      tomatoRatio: preStats.tomatoRatio,
+      pomegranateRatio: preStats.pomegranateRatio,
       onionRatio: preStats.onionRatio,
       grapesRatio: preStats.grapesRatio,
       blemishRatio: gradeStats.blemishRatio,
@@ -862,15 +892,11 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
   const startTime = typeof performance !== 'undefined' ? performance.now() : Date.now();
 
   if (!imageElementOrDataUrl) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+    return buildUnsupportedResult({
       stageFailed: 'preflight',
       detectedLabel: 'No image',
       confidence: 0,
-      reason: 'No image provided for verification.',
-    };
+    });
   }
 
   emitProgress(onProgress, 1, 'Checking image size, texture & preparing 224×224 frame...');
@@ -883,15 +909,11 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
   const natH = imgEl.naturalHeight || imgEl.height || 0;
 
   if (natW < 64 || natH < 64) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+    return buildUnsupportedResult({
       stageFailed: 'preflight',
-      detectedLabel: 'Tiny / corrupt image',
+      detectedLabel: 'Tiny or invalid image',
       confidence: 99,
-      reason: 'Uploaded image is smaller than 64×64px or invalid. Please upload a clear photograph of Tomato, Onion, or Grapes harvest.',
-    };
+    });
   }
 
   const uploadScale = natW > 640 ? 640 / natW : 1;
@@ -919,16 +941,12 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
     preStats.colorVariance < 10 ||
     preStats.edgeAvg < 1.8
   ) {
-    return {
-      accepted: false,
-      isCrop: false,
-      isValidCrop: false,
+    return buildUnsupportedResult({
+      photoDataUrl,
       stageFailed: 'preflight',
       detectedLabel: 'Blank or flat synthetic image',
       confidence: 99,
-      reason: 'Image appears blank, near-uniform, or synthetic with no organic produce texture. Please upload a real Tomato, Onion, or Grapes harvest photo.',
-      photoDataUrl,
-    };
+    });
   }
 
   // Stage 2: Split CLIP Zero-Shot Classification (with clean timeout fallback to Canvas HSV)
@@ -976,26 +994,16 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
       (topUnsupportedPrompt && topSupportedPrompt.score < topUnsupportedPrompt.score * 1.45)
     ) {
       const rejectedItem = !topPrompt?.accepted ? topPrompt : topUnsupportedPrompt;
-      const detectedLabel = rejectedItem?.shortName || 'unsupported produce';
+      const detectedLabel = rejectedItem?.shortName || 'Unsupported subject';
       const pct = Math.max(55, Math.min(99, Math.round((rejectedItem?.score || 0) * 100)));
-      const reason =
-        !topPrompt?.accepted ||
-        (topUnsupportedPrompt && topSupportedPrompt && topSupportedPrompt.score < topUnsupportedPrompt.score * 1.45)
-          ? `Unsupported produce detected (${detectedLabel}). This APMC terminal only accepts Tomato, Onion, and Grapes.`
-          : `Could not verify this photo as Tomato, Onion, or Grapes (${Math.round(
-              (topSupportedPrompt?.score || 0) * 100
-            )}% confidence). This APMC terminal only accepts Tomato, Onion, and Grapes.`;
 
-      return {
-        accepted: false,
-        isCrop: false,
-        isValidCrop: false,
+      return buildUnsupportedResult({
+        photoDataUrl,
         stageFailed: 'clip_zeroshot',
         detectedLabel,
         confidence: pct,
-        reason,
-        photoDataUrl,
-      };
+        reason: UNSUPPORTED_IMAGE_REASON,
+      });
     }
 
     const winnerCrop = topSupportedPrompt.crop;
@@ -1003,22 +1011,24 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
     // Mandatory Post-CLIP Pixel Color Sanity Gate
     const pixelSanity = validatePredictedCropPixels(winnerCrop, preStats);
     if (!pixelSanity.valid) {
-      return {
-        accepted: false,
-        isCrop: false,
-        isValidCrop: false,
+      return buildUnsupportedResult({
+        photoDataUrl,
         stageFailed: 'pixel_color_sanity_gate',
         detectedLabel: pixelSanity.detectedLabel,
         confidence: 92,
-        reason: pixelSanity.reason,
-        photoDataUrl,
-      };
+        reason: UNSUPPORTED_IMAGE_REASON,
+      });
+    }
+
+    const clipMatchPct = Math.min(99, Math.round(topSupportedPrompt.score * 100));
+    const expectedCrop = normalizeExpectedCropName(fileMeta?.expectedCrop);
+    if (expectedCrop && expectedCrop !== winnerCrop) {
+      return buildMismatchResult(winnerCrop, expectedCrop, clipMatchPct, photoDataUrl);
     }
 
     // Stage 3: Pixel Freshness, Blemish & Color Uniformity Grading
     emitProgress(onProgress, 3, 'Measuring pixel freshness, blemishes & grade...');
     const gradeStats = gradeForegroundPixels(canvas200, winnerCrop);
-    const clipMatchPct = Math.min(99, Math.round(topSupportedPrompt.score * 100));
     const endTime = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const scanDurationMs = Math.round(endTime - startTime);
     const topSignals = results
@@ -1030,6 +1040,8 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
       accepted: true,
       isCrop: true,
       isValidCrop: true,
+      isSupportedCrop: true,
+      detectedCrop: winnerCrop,
       grade: gradeStats.aiGrade,
       aiGrade: gradeStats.aiGrade,
       freshnessScore: gradeStats.freshnessScore,
@@ -1046,7 +1058,7 @@ export async function analyzeCropImage(imageElementOrDataUrl, onProgress = null,
       resolution: `${natW}×${natH}px`,
       scanDurationMs,
       pixelMetrics: {
-        tomatoRatio: preStats.tomatoRatio,
+        pomegranateRatio: preStats.pomegranateRatio,
         onionRatio: preStats.onionRatio,
         grapesRatio: preStats.grapesRatio,
         blemishRatio: gradeStats.blemishRatio,

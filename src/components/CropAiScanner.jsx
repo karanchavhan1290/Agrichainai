@@ -72,6 +72,7 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
   const [scanStatusText, setScanStatusText] = useState('');
   const [scanResult, setScanResult] = useState(null);
   const [rejectionError, setRejectionError] = useState(null);
+  const [selectedExpectedCrop, setSelectedExpectedCrop] = useState('AUTO');
   const [dragActive, setDragActive] = useState(false);
   const [showTechnicalProof, setShowTechnicalProof] = useState(false);
   const [modelWarmStatus, setModelWarmStatus] = useState(() => getCropVisionModelStatus());
@@ -159,13 +160,13 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
       URL.revokeObjectURL(objectUrl);
       if (activeObjectUrlRef.current === objectUrl) activeObjectUrlRef.current = null;
 
-      if (!result.accepted || !result.isCrop || result.isValidCrop === false) {
+      if (!result.accepted || !result.isCrop || result.isValidCrop === false || result.isSupportedCrop === false) {
         setScanResult(null);
         setRejectionError({
-          detectedLabel: result.detectedLabel || 'Non-crop image',
+          detectedLabel: result.detectedLabel || 'Unsupported image',
           reason:
             result.reason ||
-            'Could not verify this photo as Tomato, Onion, or Grapes harvest.',
+            'Unsupported image: Only Pomegranate, Grapes, and Onion photos are accepted. Please upload a clear photo of one of these three crops.',
         });
         if (onScanCleared) onScanCleared();
         if (onScanComplete) onScanComplete(null);
@@ -174,7 +175,17 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
 
       setScanResult(result);
       setRejectionError(null);
-      if (onScanComplete) onScanComplete(result);
+      const detected = result.detectedCrop || result.cropType || result.crop || result.cropName;
+      const isMismatchedNow =
+        selectedExpectedCrop !== 'AUTO' &&
+        detected &&
+        detected.toLowerCase() !== selectedExpectedCrop.toLowerCase();
+      if (isMismatchedNow) {
+        if (onScanCleared) onScanCleared();
+        if (onScanComplete) onScanComplete(null);
+      } else if (onScanComplete) {
+        onScanComplete(result);
+      }
     } catch (err) {
       if (scanToken !== scanTokenRef.current) return;
       clearPacingTimers();
@@ -246,6 +257,45 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 mr-1">
+            <label htmlFor="expected-crop-select" className="text-xs font-medium text-[#5A5E64]">
+              Crop:
+            </label>
+            <select
+              id="expected-crop-select"
+              value={selectedExpectedCrop}
+              disabled={isScanning}
+              onChange={(e) => {
+                const nextCrop = e.target.value;
+                setSelectedExpectedCrop(nextCrop);
+                if (scanResult?.accepted && scanResult?.isCrop) {
+                  const detected =
+                    scanResult.detectedCrop ||
+                    scanResult.cropType ||
+                    scanResult.crop ||
+                    scanResult.cropName;
+                  const mismatch =
+                    nextCrop !== 'AUTO' &&
+                    detected &&
+                    detected.toLowerCase() !== nextCrop.toLowerCase();
+                  if (mismatch) {
+                    if (onScanCleared) onScanCleared();
+                    if (onScanComplete) onScanComplete(null);
+                  } else if (onScanComplete) {
+                    onScanComplete(scanResult);
+                  }
+                }
+              }}
+              className="h-8 rounded-md border border-[#D5D9D6] bg-white px-2 text-xs font-medium text-[#11140F] focus:border-[#0B5D2A] focus:outline-none"
+            >
+              <option value="AUTO">Auto-detect</option>
+              {SUPPORTED_CROPS.map((c) => (
+                <option key={c.name} value={c.name}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
           {SUPPORTED_CROPS.map((c) => (
             <span
               key={c.name}
@@ -298,7 +348,7 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
               </div>
               <h3 className="text-base font-semibold text-[#11140F]">Upload a harvest photo</h3>
               <p className="text-xs text-[#5A5E64] mt-1">
-                JPEG, PNG, or WebP · Tomato, Onion, or Grapes
+                JPEG, PNG, or WebP · Pomegranate, Onion, or Grapes
               </p>
               <span className="btn-primary rounded-lg mt-5">
                 <Camera className="w-4 h-4" strokeWidth={1.75} />
@@ -345,7 +395,12 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
                     <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-xs font-medium">
                       Inspecting...
                     </span>
-                  ) : rejectionError ? (
+                  ) : rejectionError ||
+                    (scanResult?.accepted &&
+                      selectedExpectedCrop !== 'AUTO' &&
+                      (scanResult.detectedCrop || scanResult.crop) &&
+                      (scanResult.detectedCrop || scanResult.crop).toLowerCase() !==
+                        selectedExpectedCrop.toLowerCase()) ? (
                     <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-red-50 border border-red-200 text-red-800 text-xs font-medium">
                       Blocked
                     </span>
@@ -429,7 +484,7 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
               </div>
 
               <p className="text-xs text-[#5A5E64] border-t border-[#E5E7E7] pt-3">
-                Cold storage booking unlocks automatically once Tomato, Onion, or Grapes harvest
+                Cold storage booking unlocks automatically once Pomegranate, Onion, or Grapes harvest
                 passes AI verification.
               </p>
             </div>
@@ -458,7 +513,7 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
                 )}
 
                 <p className="text-xs text-red-800">
-                  Please upload a real photograph of Tomato, Onion, or Grapes harvest to unlock cold
+                  Please upload a real photograph of Pomegranate, Onion, or Grapes harvest to unlock cold
                   storage booking.
                 </p>
               </div>
@@ -479,6 +534,58 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
                 >
                   <RotateCcw className="w-3.5 h-3.5" strokeWidth={1.75} />
                   <span>Reset</span>
+                </button>
+              </div>
+            </div>
+          ) : scanResult?.accepted &&
+            scanResult?.isCrop &&
+            scanResult?.isValidCrop !== false &&
+            selectedExpectedCrop !== 'AUTO' &&
+            (scanResult.detectedCrop || scanResult.crop) &&
+            (scanResult.detectedCrop || scanResult.crop).toLowerCase() !==
+              selectedExpectedCrop.toLowerCase() ? (
+            <div className="flex-1 bg-red-50 border border-red-200 rounded-xl p-5 text-red-900 flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle
+                    className="w-5 h-5 text-red-700 shrink-0 mt-0.5"
+                    strokeWidth={1.75}
+                  />
+                  <div>
+                    <h3 className="text-base font-semibold text-red-900">
+                      Crop Selection Mismatch
+                    </h3>
+                    <p className="text-sm text-red-800 mt-1.5 leading-relaxed">
+                      Detected <strong>{scanResult.detectedCrop || scanResult.crop}</strong> in your
+                      uploaded photo, which does not match your selected crop (
+                      <strong>{selectedExpectedCrop}</strong>).
+                    </p>
+                  </div>
+                </div>
+                <p className="text-xs text-red-800">
+                  Switch the Crop selector to{' '}
+                  <strong>{scanResult.detectedCrop || scanResult.crop}</strong> (or Auto-detect), or
+                  upload a valid <strong>{selectedExpectedCrop}</strong> photo to continue.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedExpectedCrop(scanResult.detectedCrop || scanResult.crop);
+                    if (onScanComplete) onScanComplete(scanResult);
+                  }}
+                  className="btn-secondary !h-9 px-3.5 text-xs border-red-300 text-red-900 hover:bg-red-100"
+                >
+                  Use {scanResult.detectedCrop || scanResult.crop}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="btn-ghost !h-9 px-3 text-xs text-red-800 hover:bg-red-100/70"
+                >
+                  <UploadCloud className="w-3.5 h-3.5" strokeWidth={1.75} />
+                  <span>Upload {selectedExpectedCrop} Photo</span>
                 </button>
               </div>
             </div>
@@ -633,7 +740,13 @@ export default function CropAiScanner({ onScanComplete, onScanCleared, onProceed
                       <div>Saturation avg: {scanResult.avgSatPct}%</div>
                       <div>Color uniformity: {scanResult.uniformityPct}%</div>
                       <div>
-                        Tomato hue ratio: {(scanResult.pixelMetrics.tomatoRatio * 100).toFixed(1)}%
+                        Pomegranate hue ratio:{' '}
+                        {(
+                          (scanResult.pixelMetrics.pomegranateRatio ??
+                            scanResult.pixelMetrics.tomatoRatio ??
+                            0) * 100
+                        ).toFixed(1)}
+                        %
                       </div>
                       <div>
                         Onion/Grapes hue:{' '}

@@ -22,7 +22,7 @@ export default function SpaceBookingEstimator({ scanData, onBookingSubmitted, on
   const { requestStorage } = useAgriStore();
   const { user } = useAuth();
 
-  const cropConfig = getCropConfig(scanData?.cropType || scanData?.crop || scanData?.cropName || 'Tomato');
+  const cropConfig = getCropConfig(scanData?.cropType || scanData?.crop || scanData?.cropName || 'Pomegranate');
   const cropName = cropConfig.name;
   const variety = scanData?.variety || cropConfig.variety;
   const grade = scanData?.grade || scanData?.aiGrade || 'Grade A';
@@ -60,11 +60,19 @@ export default function SpaceBookingEstimator({ scanData, onBookingSubmitted, on
     setWeightQuintals(e.target.value);
   };
 
+  const isScanVerified = Boolean(
+    scanData?.accepted &&
+      scanData?.isCrop &&
+      scanData?.isSupportedCrop !== false &&
+      scanData?.isValidCrop !== false &&
+      scanData?.photoDataUrl
+  );
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
-    if (!scanData?.isCrop || !scanData?.photoDataUrl) {
-      setError('Upload and verify a crop photo in Step 1 first.');
+    if (!isScanVerified) {
+      setError('Upload and verify a Pomegranate, Grapes, or Onion photo in Step 1 first.');
       return;
     }
     if (!isWeightValid) {
@@ -90,6 +98,9 @@ export default function SpaceBookingEstimator({ scanData, onBookingSubmitted, on
         optimalTemp,
         humidity,
         shelfLifeDays,
+        detectedCrop: scanData.detectedCrop || cropName,
+        accepted: true,
+        isSupportedCrop: true,
         photoDataUrl: scanData.photoDataUrl,
         quantityQuintals: clampedWeight,
         durationMonths: clampedMonths,
@@ -368,7 +379,7 @@ export default function SpaceBookingEstimator({ scanData, onBookingSubmitted, on
           </div>
 
           <div className="pt-2 space-y-2">
-            <button type="submit" disabled={isSubmitting} className="btn-primary w-full">
+            <button type="submit" disabled={isSubmitting || !isScanVerified} className="btn-primary w-full">
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
